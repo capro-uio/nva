@@ -1,0 +1,29 @@
+url: https://capro-uio.github.io/nva/
+
+template:
+  bootstrap: 5
+
+reference:
+- title: "Search and retrieve publications"
+  desc: "Functions for searching and retrieving publication records"
+  contents:
+  - nva_search
+  - nva_publication
+
+- title: "Persons"
+  desc: "Functions for searching and retrieving person records from Cristin"
+  contents:
+  - nva_person
+  - nva_persons
+
+- title: "Organizations"
+  desc: "Functions for searching and retrieving organization records from Cristin"
+  contents:
+  - nva_organization
+  - nva_organizations
+
+- title: "Authentication and diagnostics"
+  desc: "Functions for checking authentication and package setup"
+  contents:
+  - nva_has_auth
+  - nva_sitrep
