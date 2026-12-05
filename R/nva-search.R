@@ -15,17 +15,19 @@
 #' @param from Integer. Result offset for pagination. Default 0.
 #' @return A list with search results including `hits` and `totalHits`.
 #' @export
-nva_search <- function(query = NULL,
-                       title = NULL,
-                       contributor = NULL,
-                       category = NULL,
-                       doi = NULL,
-                       orcid = NULL,
-                       institution = NULL,
-                       funding = NULL,
-                       published_since = NULL,
-                       results = 10,
-                       from = 0) {
+nva_search <- function(
+  query = NULL,
+  title = NULL,
+  contributor = NULL,
+  category = NULL,
+  doi = NULL,
+  orcid = NULL,
+  institution = NULL,
+  funding = NULL,
+  published_since = NULL,
+  results = 10,
+  from = 0
+) {
   params <- compact(list(
     query = query,
     title = title,

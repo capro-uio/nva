@@ -22,7 +22,9 @@ nva_person <- function(id) {
 #' @export
 nva_persons <- function(name = NULL, organization = NULL) {
   if (is.null(name) && is.null(organization)) {
-    cli::cli_abort("Provide at least one of {.arg name} or {.arg organization}.")
+    cli::cli_abort(
+      "Provide at least one of {.arg name} or {.arg organization}."
+    )
   }
   query <- compact(list(name = name, organization = organization))
   resp <- nva_req() |>

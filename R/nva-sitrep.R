@@ -49,7 +49,8 @@ sitrep_check_auth <- function() {
        but you may be throttled."
     )
     cli::cli_alert_info(
-      "Request API credentials at {.url https://nettskjema.no/a/nva-api-tilgang}"
+      "Request API credentials at
+       {.url https://nettskjema.no/a/nva-api-tilgang}"
     )
   }
 }
