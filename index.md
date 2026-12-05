@@ -9,6 +9,7 @@ maintained by [Sikt](https://sikt.no).
 Install the development version from GitHub:
 
 ``` r
+
 # install.packages("pak")
 pak::pak("capro-uio/nva")
 ```
@@ -21,6 +22,7 @@ throttling), request API credentials at
 <https://nettskjema.no/a/nva-api-tilgang> and set:
 
 ``` r
+
 Sys.setenv(
   NVA_CLIENT_ID = "your-client-id",
   NVA_CLIENT_SECRET = "your-client-secret"
@@ -34,6 +36,7 @@ to verify your setup.
 ## Usage
 
 ``` r
+
 library(nva)
 
 nva_search(query = "machine learning", institution = "uio")
@@ -48,12 +51,14 @@ nva_organizations(query = "Universitetet i Oslo")
 To use the test/sandbox environment:
 
 ``` r
+
 Sys.setenv(NVA_API_ENV = "test")
 ```
 
 ## Diagnostics
 
 ``` r
+
 nva_sitrep()
 ```
 
