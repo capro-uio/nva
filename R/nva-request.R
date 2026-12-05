@@ -25,7 +25,9 @@ nva_error_body <- function(resp) {
     httr2::resp_body_json(resp),
     error = function(e) NULL
   )
-  if (is.null(body)) return("Unable to parse error details.")
+  if (is.null(body)) {
+    return("Unable to parse error details.")
+  }
   msg <- body$title %||% body$error %||% "API error"
   detail <- body$detail %||% body$message %||% ""
   if (nzchar(detail)) {

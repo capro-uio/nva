@@ -30,6 +30,8 @@ nva_token_url <- function() {
 }
 
 nva_req_auth <- function(req) {
-  if (!nva_has_auth()) return(req)
+  if (!nva_has_auth()) {
+    return(req)
+  }
   httr2::req_oauth_client_credentials(req, client = nva_client())
 }
