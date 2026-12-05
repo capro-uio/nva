@@ -1,6 +1,7 @@
 url: https://capro-uio.github.io/nva/
 
 template:
+  package: capro.pkgdown
   bootstrap: 5
 
 reference:
