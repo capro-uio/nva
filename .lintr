@@ -1,6 +1,0 @@
-linters: linters_with_defaults() # see vignette("lintr")
-encoding: "UTF-8"
-# object_usage_linter reads code with codetools, which cannot see values used
-# inside cli's glue interpolation. Every local in nva-sitrep.R is consumed that
-# way, so the linter reports all of them as unused.
-exclusions: list("R/nva-sitrep.R" = list(object_usage_linter = Inf))
