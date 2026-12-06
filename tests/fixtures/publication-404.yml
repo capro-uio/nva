@@ -1,0 +1,19 @@
+# Hand-written cassette: an error response from the real API, so the tests can
+# prove nva_error_body() is wired into nva_req() and surfaces the API's detail.
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.test.nva.aws.unit.no/publication/bogus-id
+  response:
+    status: 404
+    headers:
+      content-type: application/problem+json
+    body:
+      string: |-
+        {
+          "title" : "Not Found",
+          "detail" : "Publication not found",
+          "status" : 404
+        }
+  recorded_at: 2026-12-06 12:00:00
+recorded_with: VCR-vcr/2.1.0

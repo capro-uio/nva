@@ -1,0 +1,139 @@
+---
+title: "Authentication and diagnostics"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Authentication and diagnostics}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+#| include: false
+has_vcr <- requireNamespace("vcr", quietly = TRUE)
+
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = has_vcr
+)
+
+if (has_vcr) {
+  invisible(vcr::vcr_configure(
+    filter_request_headers = list(Authorization = "Bearer mock-token"),
+    filter_sensitive_data = list(
+      "<<<NVA_CLIENT_ID>>>" = Sys.getenv("NVA_CLIENT_ID", ""),
+      "<<<NVA_CLIENT_SECRET>>>" = Sys.getenv("NVA_CLIENT_SECRET", "")
+    )
+  ))
+  vcr::setup_knitr()
+}
+```
+
+```{r}
+#| label: setup
+library(nva)
+```
+
+## Do you need authentication?
+
+Most of the NVA API is publicly readable.
+Searching publications, looking up persons and organizations — all of that works without credentials.
+
+Authentication is required when you need to:
+
+- Create or modify publications
+- Upload files
+- Search customer-scoped resources or tickets
+- Avoid rate limiting on heavy workloads
+
+If you're only reading public data, skip ahead to the [diagnostics](#diagnostics) section.
+
+## Getting credentials
+
+NVA API credentials are managed by [Sikt](https://sikt.no).
+Request access through the [NVA API access form](https://nettskjema.no/a/401860).
+
+You'll receive a JSON file containing a `clientId`, `clientSecret`, and `tokenUrl`.
+The package handles OAuth 2.0 client-credentials flow automatically once configured.
+
+## Setting up credentials
+
+### Option 1: Load from the SIKT JSON file
+
+The most straightforward path — point `nva_auth_file()` at the JSON file you received from Sikt:
+
+```{r}
+#| label: auth-file
+#| eval: false
+nva_auth_file("path/to/credentials.json")
+```
+
+This sets the environment variables for your current R session and auto-detects whether the credentials target the production or test environment.
+
+### Option 2: Set environment variables directly
+
+Set `NVA_CLIENT_ID` and `NVA_CLIENT_SECRET` in your `.Renviron` file for persistent access across sessions:
+
+```{r}
+#| label: renviron
+#| eval: false
+usethis::edit_r_environ()
+```
+
+Then add:
+
+```
+NVA_CLIENT_ID=your-client-id
+NVA_CLIENT_SECRET=your-client-secret
+```
+
+Restart R for the changes to take effect.
+
+### Switching environments
+
+The NVA API has two environments: production (default) and test.
+To use the test/sandbox environment:
+
+```{r}
+#| label: test-env
+#| eval: false
+Sys.setenv(NVA_API_ENV = "test")
+```
+
+Or add `NVA_API_ENV=test` to your `.Renviron`.
+
+Credentials are issued per environment, so switching environments means
+switching credentials too. If you loaded a credentials file with
+`nva_auth_file()`, load the one for the other environment rather than changing
+`NVA_API_ENV` on its own — otherwise the token would be minted against the
+wrong instance, and nva stops with an error telling you so.
+
+You can check which environment you're pointing at:
+
+```{r}
+#| label: base-url
+nva_base_url()
+```
+
+## Diagnostics {#diagnostics}
+
+`nva_sitrep()` is your first stop when something isn't working.
+It checks three things: package info, authentication status, and API connectivity.
+
+```{r}
+#| label: sitrep
+#| cassette: true
+nva_sitrep()
+```
+
+If credentials are missing, `nva_sitrep()` tells you exactly what's unset and where to request access.
+If the API is unreachable, it reports the error so you know whether the issue is on your end or upstream.
+
+## Checking authentication programmatically
+
+For scripts that should bail early when credentials are missing:
+
+```{r}
+#| label: has-auth
+nva_has_auth()
+```

@@ -1,0 +1,96 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.test.nva.aws.unit.no/search/resources?title=brain+imaging&results=1&from=0
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '16653'
+      date: Wed, 08 Apr 2026 14:55:27 GMT
+      x-amzn-trace-id: Root=1-69d66c5f-0a6e24c30b614f1c13a25b6e;Parent=6294395158500426;Sampled=0;Lineage=1:650bd699:0
+      x-amzn-requestid: 964efc9d-f935-45ba-a070-761aa13c20de
+      access-control-allow-origin: https://test.nva.sikt.no
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: bgXfBGF_DoEEkMQ=
+      vary: Accept
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 a0228782537cf4c86245da194c3750e4.cloudfront.net (CloudFront)
+      x-amz-cf-pop: OSL50-P3
+      x-amz-cf-id: x0obtnm6s6p5llrKnYwQ8icUiMtkdtaSTJOOZTDMcUprZ9V9xN7M0A==
+    body:
+      string: '{"id":"https://api.test.nva.aws.unit.no/search/resources?title=brain%2Bimaging&aggregation=none&size=1&sort=relevance%2Cidentifier&from=0","totalHits":278,"hits":[{"contributorOrganizations":["https://api.test.nva.aws.unit.no/cristin/organization/185.17.0.0","https://api.test.nva.aws.unit.no/cristin/organization/185.53.0.0","https://api.test.nva.aws.unit.no/cristin/organization/2012.1.10.20","https://api.test.nva.aws.unit.no/cristin/organization/185.53.10.70","https://api.test.nva.aws.unit.no/cristin/organization/14407477.0.0.0","https://api.test.nva.aws.unit.no/cristin/organization/2012.0.0.0","https://api.test.nva.aws.unit.no/cristin/organization/185.50.0.0","https://api.test.nva.aws.unit.no/cristin/organization/2012.1.0.0","https://api.test.nva.aws.unit.no/cristin/organization/2012.1.10.0","https://api.test.nva.aws.unit.no/cristin/organization/185.53.10.0","https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0","https://api.test.nva.aws.unit.no/cristin/organization/185.17.5.0","https://api.test.nva.aws.unit.no/cristin/organization/14400181.0.0.0"],"modelVersion":"0.23.3","resourceOwner":{"owner":"uio@185.90.0.0","ownerAffiliation":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0"},"type":"Publication","associatedArtifacts":[{"identifier":"0e09afbb-55bb-496d-a7b6-06820e83069d","rightsRetentionStrategy":{"configuredType":"Unknown","type":"NullRightsRetentionStrategy"},"uploadDetails":{"archive":"UIO","type":"ImportUploadDetails","uploadedDate":"2026-02-17T16:08:52.602295473Z"},"size":"8896","name":"dublin_core.xml","mimeType":"application/xml","type":"HiddenFile"},{"identifier":"7b342c56-0529-48b3-89b0-cb305128899b","license":{"name":"CC-NC-ND","type":"License","value":"https://creativecommons.org/licenses/by-nc-nd/4.0","labels":{"nb":"Creative
+        Commons - Navngivelse-IkkeKommersiell-IngenBearbeidelser","en":"Creative Commons
+        - Attribution-NonCommercial-NoDerivs"}},"rightsRetentionStrategy":{"configuredType":"Unknown","type":"NullRightsRetentionStrategy"},"uploadDetails":{"archive":"UIO","type":"ImportUploadDetails","uploadedDate":"2026-02-17T16:08:52.602272762Z"},"size":"1819843","publisherVersion":"AcceptedVersion","name":"isoperfusion_v2.pdf","mimeType":"application/pdf","publishedDate":"2026-02-17T16:08:52.836600220Z","type":"OpenFile","legalNote":"Attribution-NonCommercial-NoDerivatives
+        4.0 International"}],"fundings":[{"identifier":"249795","id":"https://api.test.nva.aws.unit.no/verified-funding/nfr/249795","source":{"identifier":"NFR","id":"https://api.test.nva.aws.unit.no/cristin/funding-sources/NFR","type":"FundingSource","labels":{"nb":"Norges
+        forskningsråd","en":"Research Council of Norway (RCN)"}},"type":"ConfirmedFunding"}],"curatingInstitutions":["https://api.test.nva.aws.unit.no/cristin/organization/2012.0.0.0","https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0"],"entityDescription":{"reference":{"type":"Reference","publicationInstance":{"volume":"57","pages":{"end":"132","type":"Range","begin":"124"},"type":"AcademicArticle"},"publicationContext":{"identifier":"36E73EA3-DA23-46ED-8F63-0CE25DE8E8AD","year":"2018","name":"Magnetic
+        Resonance Imaging","id":"https://api.test.nva.aws.unit.no/publication-channels-v2/serial-publication/36E73EA3-DA23-46ED-8F63-0CE25DE8E8AD/2018","type":"Journal","onlineIssn":"1873-5894","printIssn":"0730-725X","scientificValue":"LevelOne","sameAs":"https://kanalregister.hkdir.no/publiseringskanaler/info/tidsskrift?pid=36E73EA3-DA23-46ED-8F63-0CE25DE8E8AD"},"doi":"https://doi.org/10.1016/j.mri.2018.11.007"},"contributorsCount":2,"mainTitle":"Isotropically
+        weighted intravoxel incoherent motion brain imaging at 7T.","language":"http://lexvo.org/id/iso639-3/eng","abstract":"Perfusion
+        magnetic resonance imaging (MRI) is a promising non-invasive technique providing
+        insights regarding the brain''s microvascular architecture in vivo. The scalar
+        perfusion metrics can be used for quantitative diagnostics of various brain
+        abnormalities, in particular, in the stroke cases and tumours. However, conventional
+        MRI-based perfusion approaches such as dynamic contrast-enhanced perfusion
+        imaging or arterial spin labelling have a few weaknesses, for instance, contrast
+        agent deposition, low signal-to-noise ratio, limited temporal and spatial
+        resolution, and specific absorption rate constraints. As an alternative, the
+        intravoxel incoherent motion (IVIM) approach exploits an extension of diffusion
+        MRI in order to estimate perfusion parameters in the human brain. Application
+        of IVIM imaging at ultra-high field MRI might employ the advantage of a higher
+        signal-to-noise ratio, and thereby the use of higher spatial and temporal
+        resolutions. In the present work, we demonstrate an application of recently
+        developed isotropic diffusion weighted sequences to the evaluation of IVIM
+        parameters at an ultra-high 7T field. The used sequence exhibits high immunity
+        to image degrading factors and allows one to acquire the data in a fast and
+        efficient way. Utilising the bi-exponential fitting model of the signal attenuation,
+        we performed an extensive analysis of the IVIM scalar metrics obtained by
+        a isotropic diffusion weighted sequence in vivo and compared results with
+        a conventional pulsed gradient sequence at 7T. In order to evaluate a possible
+        metric bias originating from blood flows, we additionally used a truncated
+        b-value protocol (b-values from 100 to 200 s/mm2 with the step 20 s/mm2) accompanied
+        to the full range (b-values from 0 to 200 s/mm2). The IVIM scalar metrics
+        have been assessed and analysed together with a large and middle vessel density
+        atlas of the human brain. We found that the diffusion coefficients and perfusion
+        fractions of the voxels consisting of large and middle vessels have higher
+        values in contrast to other tissues. Additionally, we did not find a strong
+        dependence of the IVIM metrics on the density values of the vessel atlas.
+        Perspectives and limitations of the developed isotropic diffusion weighted
+        perfusion are presented and discussed.","contributors":[{"sequence":"1","role":{"type":"Creator"},"identity":{"verificationStatus":"Verified","name":"Ivan
+        Maximov","id":"https://api.test.nva.aws.unit.no/cristin/person/933742","type":"Identity"},"correspondingAuthor":"false","affiliations":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.1.10.0"}],"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/2012.0.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.1.10.20","type":"Organization","labels":{"nb":"Psykoseforskning,
+        seksjon (NORMENT/KG Jebsen OUS)","en":"Psychosis Research Unit (NORMENT/KG
+        Jebsens OUS)"}},{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.53.10.0"}],"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.53.10.70","type":"Organization","labels":{"nb":"Senter
+        for presisjonspsykiatri","en":"Centre for Precision Psychiatry"}},{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.17.0.0"}],"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.17.5.0","type":"Organization","labels":{"nb":"Psykologisk
+        institutt","en":"Department of Psychology"}}],"type":"Contributor"},{"sequence":"2","role":{"type":"Creator"},"identity":{"verificationStatus":"NotVerified","name":"Sebastian
+        Vellmer","type":"Identity"},"correspondingAuthor":"false","affiliations":[{"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/14407477.0.0.0","countryCode":"DE","id":"https://api.test.nva.aws.unit.no/cristin/organization/14407477.0.0.0","type":"Organization","labels":{"nb":"Bernstein
+        Center for Computational Neuroscience"}},{"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/14400181.0.0.0","countryCode":"DE","id":"https://api.test.nva.aws.unit.no/cristin/organization/14400181.0.0.0","type":"Organization","labels":{"nb":"Humboldt-Universität
+        zu Berlin","en":"Humboldt University Berlin"}}],"type":"Contributor"}],"contributorsPreview":[{"sequence":"1","role":{"type":"Creator"},"identity":{"verificationStatus":"Verified","name":"Ivan
+        Maximov","id":"https://api.test.nva.aws.unit.no/cristin/person/933742","type":"Identity"},"correspondingAuthor":"false","affiliations":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.1.10.0"}],"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/2012.0.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.1.10.20","type":"Organization","labels":{"nb":"Psykoseforskning,
+        seksjon (NORMENT/KG Jebsen OUS)","en":"Psychosis Research Unit (NORMENT/KG
+        Jebsens OUS)"}},{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.53.10.0"}],"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.53.10.70","type":"Organization","labels":{"nb":"Senter
+        for presisjonspsykiatri","en":"Centre for Precision Psychiatry"}},{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.17.0.0"}],"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.17.5.0","type":"Organization","labels":{"nb":"Psykologisk
+        institutt","en":"Department of Psychology"}}],"type":"Contributor"},{"sequence":"2","role":{"type":"Creator"},"identity":{"verificationStatus":"NotVerified","name":"Sebastian
+        Vellmer","type":"Identity"},"correspondingAuthor":"false","affiliations":[{"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/14407477.0.0.0","countryCode":"DE","id":"https://api.test.nva.aws.unit.no/cristin/organization/14407477.0.0.0","type":"Organization","labels":{"nb":"Bernstein
+        Center for Computational Neuroscience"}},{"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/14400181.0.0.0","countryCode":"DE","id":"https://api.test.nva.aws.unit.no/cristin/organization/14400181.0.0.0","type":"Organization","labels":{"nb":"Humboldt-Universität
+        zu Berlin","en":"Humboldt University Berlin"}}],"type":"Contributor"}],"type":"EntityDescription","publicationDate":{"year":"2019","type":"PublicationDate"}},"publicationContextUris":["https://api.test.nva.aws.unit.no/publication-channels-v2/serial-publication/36E73EA3-DA23-46ED-8F63-0CE25DE8E8AD/2018"],"additionalIdentifiers":[{"sourceName":"cristin@uio","type":"CristinIdentifier","value":"1638509"},{"sourceName":"brage@uio","type":"HandleIdentifier","value":"https://hdl.handle.net/10852/78635"},{"sourceName":"cristin@uio","type":"ScopusIdentifier","value":"2-s2.0-85057272148"}],"filesStatus":"hasPublicFiles","id":"https://api.test.nva.aws.unit.no/publication/0198ad4e3a1c-0351448a-ca4c-4069-b1cb-49218080704a","topLevelOrganizations":[{"affiliationInstitutionId":"https://api.test.nva.aws.unit.no/cristin/organization/14407477.0.0.0","countryCode":"DE","id":"https://api.test.nva.aws.unit.no/cristin/organization/14407477.0.0.0","type":"Organization","labels":{"nb":"Bernstein
+        Center for Computational Neuroscience"}},{"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0"}],"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.17.0.0"}],"affiliationInstitutionId":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.17.5.0","type":"Organization","labels":{"nb":"Psykologisk
+        institutt","en":"Department of Psychology"}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.17.0.0","type":"Organization","labels":{"nb":"Det
+        samfunnsvitenskapelige fakultet","en":"Faculty of Social Sciences"}},{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0"}],"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.50.0.0"}],"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.53.0.0"}],"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/185.53.10.0"}],"affiliationInstitutionId":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.53.10.70","type":"Organization","labels":{"nb":"Senter
+        for presisjonspsykiatri","en":"Centre for Precision Psychiatry"}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.53.10.0","type":"Organization","labels":{"nb":"Klinikk
+        psykisk helse og avhengighet","en":"Division of Mental Health and Addiction"}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.53.0.0","type":"Organization","labels":{"nb":"Institutt
+        for klinisk medisin","en":"Institute of Clinical Medicine"}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.50.0.0","type":"Organization","labels":{"nb":"Det
+        medisinske fakultet","en":"Faculty of Medicine"}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/185.90.0.0","type":"Organization","contributorCristinIds":[{"verificationStatus":"Verified","name":"Ivan
+        Maximov","id":"https://api.test.nva.aws.unit.no/cristin/person/933742","type":"Identity"}],"labels":{"nb":"Universitetet
+        i Oslo","en":"University of Oslo"}},{"affiliationInstitutionId":"https://api.test.nva.aws.unit.no/cristin/organization/14400181.0.0.0","countryCode":"DE","id":"https://api.test.nva.aws.unit.no/cristin/organization/14400181.0.0.0","type":"Organization","labels":{"nb":"Humboldt-Universität
+        zu Berlin","en":"Humboldt University Berlin"}},{"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.0.0.0"}],"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.1.0.0"}],"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.1.10.0"}],"affiliationInstitutionId":"https://api.test.nva.aws.unit.no/cristin/organization/2012.0.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.1.10.20","type":"Organization","labels":{"nb":"Psykoseforskning,
+        seksjon (NORMENT/KG Jebsen OUS)","en":"Psychosis Research Unit (NORMENT/KG
+        Jebsens OUS)"}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.1.10.0","type":"Organization","labels":{"nb":"Forsknings-
+        og innovasjonsavd, Psykisk helse og avhengighet","en":"Dept of Research and
+        Innovation, Mental Health and Addiction"}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.1.0.0","type":"Organization","labels":{"nb":"Klinikk
+        psykisk helse og avhengighet","en":"Division of Mental Health and Addiction
+        "}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/2012.0.0.0","type":"Organization","contributorCristinIds":[{"verificationStatus":"Verified","name":"Ivan
+        Maximov","id":"https://api.test.nva.aws.unit.no/cristin/person/933742","type":"Identity"}],"labels":{"nb":"Oslo
+        universitetssykehus HF","en":"Oslo University Hospital"}}],"identifier":"0198ad4e3a1c-0351448a-ca4c-4069-b1cb-49218080704a","handle":"https://hdl.handle.net/10852/78635","@context":"https://api.test.nva.aws.unit.no/publication/context","indexDocumentCreatedAt":"2026-03-06T16:46:32.929225992Z","createdDate":"2025-08-15T10:37:21.820254146Z","childPublications":[],"modifiedDate":"2026-02-17T16:08:53.131265393Z","publisher":{"id":"https://api.test.nva.aws.unit.no/customer/0baf8fcb-b18d-4c09-88bb-956b4f659103","type":"Organization"},"pendingOpenFileCount":"0","publicationNotes":[{"note":"Online
+        2018. Suplert forfatterliste og adressering. OUS 20.3.2019 Pål Bakke","type":"PublicationNote"}],"publishedDate":"2025-08-15T10:37:21.820254146Z","scientificIndex":{"year":"2018","type":"ScientificIndex","status":"Reported"},"status":"PUBLISHED"}],"nextResults":"https://api.test.nva.aws.unit.no/search/resources?title=brain%2Bimaging&aggregation=none&size=1&sort=relevance%2Cidentifier&from=1","nextSearchAfterResults":"https://api.test.nva.aws.unit.no/search/resources?title=brain%2Bimaging&aggregation=none&size=1&sort=relevance%2Cidentifier&search_after=84.95545%2C0198ad4e3a1c-0351448a-ca4c-4069-b1cb-49218080704a","@context":"https://bibsysdev.github.io/src/search/paginated-search-result.json"}'
+  recorded_at: 2026-04-08 14:55:27
+recorded_with: VCR-vcr/2.1.0

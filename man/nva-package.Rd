@@ -6,7 +6,9 @@
 \alias{nva-package}
 \title{nva: Interface to the Norwegian National Research Archive API}
 \description{
-Provides an R interface to the Nasjonalt Vitenarkiv (NVA) API maintained by Sikt. Supports searching and retrieving publications, persons, and organizations from the Norwegian national research archive.
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
+Provides an 'R' interface to the Nasjonalt Vitenarkiv ('NVA') Application Programming Interface (API) maintained by 'Sikt' (Norwegian Agency for Shared Services in Education and Research). Supports searching and retrieving publications, persons, organizations and publication channels from the Norwegian national research archive, and creating publications and uploading files for authorized users. Requires API credentials obtained from 'Sikt' to access the API.
 }
 \seealso{
 Useful links:
@@ -17,7 +19,17 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Athanasia Mo Mowinckel \email{a.m.mowinckel@psykologi.uio.no} (\href{https://orcid.org/0000-0002-5756-0223}{ORCID}) (drmowinckels)
+\strong{Maintainer}: Athanasia M. Mowinckel \email{a.m.mowinckel@psykologi.uio.no} (\href{https://orcid.org/0000-0002-5756-0223}{ORCID})
+
+Authors:
+\itemize{
+  \item Athanasia M. Mowinckel \email{a.m.mowinckel@psykologi.uio.no} (\href{https://orcid.org/0000-0002-5756-0223}{ORCID})
+}
+
+Other contributors:
+\itemize{
+  \item Center for Lifespan Changes in Brain and Cognition (LCBC), University of Oslo [copyright holder]
+}
 
 }
 \keyword{internal}

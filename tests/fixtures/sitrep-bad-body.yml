@@ -1,0 +1,14 @@
+# Hand-written cassette: a 200 response whose body is not JSON, so the sitrep
+# can be shown to distinguish "unreachable" from "reachable but unparseable".
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.test.nva.aws.unit.no/search/resources?results=1
+  response:
+    status: 200
+    headers:
+      content-type: text/html
+    body:
+      string: "<html><body>proxy sign-in page</body></html>"
+  recorded_at: 2026-12-06 12:00:00
+recorded_with: VCR-vcr/2.1.0

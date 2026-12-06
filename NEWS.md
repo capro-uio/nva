@@ -1,4 +1,4 @@
-# nva 0.0.0.9000
+# nva 0.1.0
 
 * Initial package scaffold.
 * Added `nva_search()` for searching publications.
@@ -7,3 +7,21 @@
 * Added `nva_organization()` and `nva_organizations()` for organization lookups.
 * Added `nva_sitrep()` for diagnostic checks.
 * OAuth 2.0 client credentials authentication via `NVA_CLIENT_ID` / `NVA_CLIENT_SECRET`.
+* `nva_auth_file()` now also sets `NVA_TOKEN_URL` from the credentials file, so
+  the token endpoint comes from SIKT rather than a hardcoded copy.
+* Search results print as tibbles when tibble is loaded and as plain data
+  frames otherwise. The decision is made in `print()` rather than by claiming
+  tibble's classes, so `[` and `$` behave the same way in every session.
+* Identifiers are percent-encoded into request paths, so an identifier
+  containing `#`, `?` or a space no longer silently changes the URL.
+* `NVA_API_ENV` is validated, and an error is raised when the token endpoint
+  and the target API are different NVA instances.
+* Parsing a person no longer fails when a name or identifier entry has a
+  missing or non-scalar type or value, and a non-numeric publication year is
+  `NA` instead of a coercion warning.
+* Write endpoints retry only on rate limiting, so a gateway 503 returned after
+  a record was created cannot duplicate it.
+* `vcr`, `withr` and `tibble` are used conditionally, so the package checks
+  cleanly with only its hard dependencies installed.
+* Requires R >= 4.4, which the native pipe and base `%||%` already assumed.
+* API requests identify themselves with a user agent and retry up to 3 times.

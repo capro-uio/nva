@@ -12,10 +12,9 @@ nva_search(
   doi = NULL,
   orcid = NULL,
   institution = NULL,
-  funding = NULL,
-  published_since = NULL,
   results = 10,
-  from = 0
+  from = 0,
+  ...
 )
 }
 \arguments{
@@ -33,17 +32,31 @@ nva_search(
 
 \item{institution}{Character. Filter by institution identifier.}
 
-\item{funding}{Character. Filter by funding source.}
-
-\item{published_since}{Character. Filter publications after this year (YYYY).}
-
 \item{results}{Integer. Number of results per page. Default 10.}
 
 \item{from}{Integer. Result offset for pagination. Default 0.}
+
+\item{...}{Additional query parameters passed directly to the API
+(e.g., \code{funding}, \code{isbn}, \code{issn}, \code{journal}, \code{publisher},
+\code{series}, \code{project_code}, \code{published_since}, \code{published_before},
+\code{sort}, \code{sortOrder}, \code{aggregation}).}
 }
 \value{
-A list with search results including \code{hits} and \code{totalHits}.
+An \code{nva_search_result} data frame with columns \code{identifier}
+(character), \code{title} (character), \code{year} (integer),
+\code{type} (character), and \code{status} (character).
+The total number of matches and the URL of the next page are
+attached as the \code{total_hits} and \code{next_results} attributes.
 }
 \description{
-Search publications in the NVA database with various filters.
+Search publications in the NVA database. Common filters are
+provided as named arguments, but any valid API query parameter
+can be passed via \code{...}.
+}
+\examples{
+\dontshow{if (requireNamespace("vcr", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\dontshow{vcr::insert_example_cassette("nva-search", package = "nva")}
+nva_search(query = "neuroscience", results = 2)
+\dontshow{vcr::eject_cassette()}
+\dontshow{\}) # examplesIf}
 }

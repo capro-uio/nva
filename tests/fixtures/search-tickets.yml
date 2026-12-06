@@ -1,0 +1,23 @@
+# Hand-written cassette: these endpoints need a customer/write-scoped
+# token, which the package's external credentials do not grant, so this
+# response could not be recorded live. Shapes follow the NVA API docs.
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.test.nva.aws.unit.no/search/customer/tickets?results=1
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+    body:
+      string: |-
+        {
+          "totalHits" : 1,
+          "hits" : [ {
+            "type" : "PublishingRequest",
+            "status" : "Pending",
+            "identifier" : "ticket-001"
+          } ]
+        }
+  recorded_at: 2026-12-06 12:00:00
+recorded_with: VCR-vcr/2.1.0
