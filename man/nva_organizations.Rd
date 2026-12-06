@@ -4,17 +4,29 @@
 \alias{nva_organizations}
 \title{Search for organizations}
 \usage{
-nva_organizations(query, depth = c("top", "full"))
+nva_organizations(query, depth = c("top", "full"), ...)
 }
 \arguments{
 \item{query}{Character. Search term.}
 
 \item{depth}{Character. Organization tree depth to include.
 One of \code{"full"} or \code{"top"}. Defaults to \code{"top"}.}
+
+\item{...}{Additional query parameters (e.g., \code{page}, \code{results}).}
 }
 \value{
-A list with the search results.
+An \code{nva_search_result} data frame with columns \code{cristin_id},
+\code{name_nb}, \code{name_en}, and \code{acronym}.
+The total number of matches and the URL of the next page are
+attached as the \code{total_hits} and \code{next_results} attributes.
 }
 \description{
 Search for organizations by query string.
+}
+\examples{
+\dontshow{if (requireNamespace("vcr", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\dontshow{vcr::insert_example_cassette("nva-organizations", package = "nva")}
+nva_organizations(query = "Oslo")
+\dontshow{vcr::eject_cassette()}
+\dontshow{\}) # examplesIf}
 }

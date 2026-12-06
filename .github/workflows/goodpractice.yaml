@@ -1,0 +1,47 @@
+# goodpractice checks package structure, style, complexity and coverage. It
+# runs R CMD check internally, including the PDF manual, so LaTeX is installed
+# here even though R-CMD-check.yaml builds with --no-manual.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+name: goodpractice.yaml
+
+permissions: read-all
+
+jobs:
+  goodpractice:
+    runs-on: ubuntu-latest
+
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-tinytex@v2
+
+      - name: Install LaTeX packages needed for the PDF manual
+        run: tlmgr install inconsolata nameref hyperref times helvetic courier
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            any::goodpractice
+            any::covr
+            any::cyclocomp
+            any::lintr
+            any::rcmdcheck
+            any::urlchecker
+          needs: check
+
+      - name: Run goodpractice
+        run: Rscript .github/goodpractice.R

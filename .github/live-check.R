@@ -1,0 +1,97 @@
+# Live smoke test against the real NVA API. Fails loudly so CI goes red when
+# Sikt changes the API or the credentials stop working.
+library(nva)
+
+cat(
+  "Instance:",
+  Sys.getenv("NVA_API_ENV", "production"),
+  "- base url:",
+  nva_base_url(),
+  "\n"
+)
+
+stopifnot("credentials are not set" = nva_has_auth())
+
+nva_sitrep()
+
+check <- function(label, expr, ok) {
+  res <- tryCatch(
+    expr,
+    error = function(e) {
+      stop(
+        "live check errored: ",
+        label,
+        ": ",
+        conditionMessage(e),
+        call. = FALSE
+      )
+    }
+  )
+  if (!isTRUE(ok(res))) {
+    stop("live check failed: ", label, call. = FALSE)
+  }
+  cat("ok:", label, "\n")
+  res
+}
+
+searched <- check(
+  "search publications",
+  nva_search(query = "brain", results = 5),
+  function(x) nrow(x) == 5 && !anyNA(x$identifier)
+)
+
+check(
+  "publication by identifier",
+  nva_publication(searched$identifier[1]),
+  function(x) inherits(x, "nva_publication") && !is.null(x$identifier)
+)
+
+persons <- check(
+  "person search",
+  nva_persons(name = "Hansen", results = 5),
+  function(x) nrow(x) > 0 && !anyNA(x$cristin_id)
+)
+
+check(
+  "person by identifier",
+  nva_person(persons$cristin_id[1]),
+  function(x) inherits(x, "nva_person") && length(x$names) > 0
+)
+
+check(
+  "person preferences",
+  nva_person_preferences(
+    paste0(nva_base_url(), "/cristin/person/", persons$cristin_id[1])
+  ),
+  function(x) !is.null(x$personId)
+)
+
+check(
+  "organization search",
+  nva_organizations(query = "Oslo"),
+  function(x) nrow(x) > 0 && !anyNA(x$cristin_id)
+)
+
+check(
+  "organization by identifier",
+  nva_organization("185.90.0.0"),
+  function(x) inherits(x, "nva_organization") && identical(x$acronym, "UIO")
+)
+
+check(
+  "organization persons",
+  nva_organization_persons("185.90.0.0", results = 2),
+  function(x) nrow(x) == 2 && !anyNA(x$cristin_id)
+)
+
+check(
+  "publication channel",
+  nva_channel(
+    "serial-publication",
+    "D5C4192C-D093-40B6-8B49-4A0668707D6B",
+    2025
+  ),
+  function(x) !is.null(x$scientificValue)
+)
+
+cat("Live check passed for", Sys.getenv("NVA_API_ENV", "production"), "\n")

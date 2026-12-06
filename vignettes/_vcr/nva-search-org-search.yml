@@ -1,0 +1,81 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.nva.unit.no/cristin/organization?query=Oslo&depth=top
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '1689'
+      date: Wed, 08 Apr 2026 18:58:19 GMT
+      x-amzn-trace-id: Root=1-69d6a54b-36e8244f0d59186e0f8b73a2;Parent=0f47a9178b82a4d9;Sampled=0;Lineage=1:fbf31b4e:0
+      x-amzn-requestid: cd794262-076d-4c5d-beb1-e2cad699d575
+      access-control-allow-origin: '*'
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: bg7D2FOXDoEEhJg=
+      vary: Origin, Accept
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 1052525f0d15ecb6749de58fe7a481c8.cloudfront.net (CloudFront)
+      x-amz-cf-pop: OSL50-P3
+      x-amz-cf-id: gJDpSNMAnNNOAqfbTabI8uEMGGkx5EftNshr2JrZtVMEF8TFKjExbw==
+    body:
+      string: |-
+        {
+          "@context" : "https://bibsysdev.github.io/src/organization-context.json",
+          "id" : "https://api.nva.unit.no/cristin/organization?depth=top&query=Oslo&page=1&fullTree=false&results=5",
+          "size" : 59,
+          "searchString" : "depth=top&query=Oslo&page=1&fullTree=false&results=5",
+          "processingTime" : 141,
+          "firstRecord" : 1,
+          "nextResults" : "https://api.nva.unit.no/cristin/organization?depth=top&query=Oslo&page=2&fullTree=false&results=5",
+          "previousResults" : null,
+          "hits" : [ {
+            "type" : "Organization",
+            "id" : "https://api.nva.unit.no/cristin/organization/11220011.0.0.0",
+            "labels" : {
+              "nb" : "Oslo Region European Office"
+            },
+            "acronym" : "OSLOREGION",
+            "partOf" : [ ],
+            "hasPart" : [ ]
+          }, {
+            "type" : "Organization",
+            "id" : "https://api.nva.unit.no/cristin/organization/1126.0.0.0",
+            "labels" : {
+              "nb" : "Folkeuniversitetet Oslo"
+            },
+            "acronym" : "FUOSLO",
+            "partOf" : [ ],
+            "hasPart" : [ ]
+          }, {
+            "type" : "Organization",
+            "id" : "https://api.nva.unit.no/cristin/organization/11905701.0.0.0",
+            "labels" : {
+              "nb" : "Embassy of Greece in Oslo"
+            },
+            "acronym" : "EMBGREECE",
+            "partOf" : [ ],
+            "hasPart" : [ ]
+          }, {
+            "type" : "Organization",
+            "id" : "https://api.nva.unit.no/cristin/organization/1502.0.0.0",
+            "labels" : {
+              "nb" : "Betanien sykepleierhøgskole Oslo"
+            },
+            "acronym" : "BETANIEN",
+            "partOf" : [ ],
+            "hasPart" : [ ]
+          }, {
+            "type" : "Organization",
+            "id" : "https://api.nva.unit.no/cristin/organization/1552.0.0.0",
+            "labels" : {
+              "nb" : "Oslo lærerhøgskole"
+            },
+            "acronym" : "OLH",
+            "partOf" : [ ],
+            "hasPart" : [ ]
+          } ]
+        }
+  recorded_at: 2026-04-08 18:58:19
+recorded_with: VCR-vcr/2.1.0

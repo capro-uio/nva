@@ -8,3 +8,7 @@
 ^\.lintr$
 ^README\.Rmd$
 ^\.claude$
+^cran-comments\.md$
+^tmp_credentials$
+^doc$
+^Meta$

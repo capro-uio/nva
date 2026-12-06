@@ -1,0 +1,23 @@
+# Hand-written cassette: these endpoints need a customer/write-scoped
+# token, which the package's external credentials do not grant, so this
+# response could not be recorded live. Shapes follow the NVA API docs.
+http_interactions:
+- request:
+    method: POST
+    uri: https://api.test.nva.aws.unit.no/publication/pub-123/file-upload/complete
+    body:
+      string: '{"uploadId":"upload-abc","key":"key-xyz","parts":[{"partNumber":1,"eTag":"etag-1"}],"license":"https://creativecommons.org/licenses/by/4.0","fileType":"PublishedFile"}'
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+    body:
+      string: |-
+        {
+          "identifier" : "82efaeb6-883f-45a4-9a4f-ccd71f7a14b8",
+          "fileType" : "PublishedFile",
+          "mimeType" : "application/pdf",
+          "size" : 1024
+        }
+  recorded_at: 2026-12-06 12:00:00
+recorded_with: VCR-vcr/2.1.0

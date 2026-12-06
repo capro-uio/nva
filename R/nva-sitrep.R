@@ -3,8 +3,12 @@
 #' Checks package configuration and API connectivity.
 #' Useful for diagnosing setup issues.
 #'
-#' @return Called for its side effects (prints diagnostic info).
+#' @return None, called for its side effects (prints diagnostic info).
 #' @export
+#' @examples
+#' \dontrun{
+#' nva_sitrep()
+#' }
 nva_sitrep <- function() {
   cli::cli_h1("NVA situation report")
 
@@ -17,6 +21,7 @@ nva_sitrep <- function() {
   env <- nva_env()
   cli::cli_alert_info("Target: {.val {env}}")
   cli::cli_alert_info("Base URL: {.url {nva_base_url()}}")
+  cli::cli_alert_info("Token URL: {.url {nva_token_url()}}")
 
   cli::cli_h2("Authentication")
   sitrep_check_auth()
@@ -27,20 +32,24 @@ nva_sitrep <- function() {
   invisible(NULL)
 }
 
+#' Check and report authentication status
+#'
+#' @return Called for side effects (prints auth diagnostics).
+#' @noRd
 sitrep_check_auth <- function() {
   id <- Sys.getenv("NVA_CLIENT_ID", "")
   secret <- Sys.getenv("NVA_CLIENT_SECRET", "")
 
-  if (!nzchar(id)) {
-    cli::cli_alert_danger("{.envvar NVA_CLIENT_ID} is not set")
-  } else {
+  if (nzchar(id)) {
     cli::cli_alert_success("{.envvar NVA_CLIENT_ID} is set")
+  } else {
+    cli::cli_alert_danger("{.envvar NVA_CLIENT_ID} is not set")
   }
 
-  if (!nzchar(secret)) {
-    cli::cli_alert_danger("{.envvar NVA_CLIENT_SECRET} is not set")
-  } else {
+  if (nzchar(secret)) {
     cli::cli_alert_success("{.envvar NVA_CLIENT_SECRET} is set")
+  } else {
+    cli::cli_alert_danger("{.envvar NVA_CLIENT_SECRET} is not set")
   }
 
   if (!nva_has_auth()) {
@@ -55,20 +64,34 @@ sitrep_check_auth <- function() {
   }
 }
 
+#' Check and report API connectivity
+#'
+#' @return Called for side effects (prints connectivity diagnostics).
+#' @noRd
 sitrep_check_connectivity <- function() {
-  tryCatch(
-    {
-      resp <- nva_req() |>
-        httr2::req_url_path_append("search", "resources") |>
-        httr2::req_url_query(results = 1) |>
-        httr2::req_perform()
-      cli::cli_alert_success("API is reachable")
-      body <- httr2::resp_body_json(resp)
-      total <- body$totalHits %||% "unknown"
-      cli::cli_alert_info("Total publications in archive: {.val {total}}")
-    },
+  resp <- tryCatch(
+    nva_req() |>
+      httr2::req_url_path_append("search", "resources") |>
+      httr2::req_url_query(results = 1) |>
+      httr2::req_perform(),
     error = function(e) {
       cli::cli_alert_danger("Cannot reach API: {conditionMessage(e)}")
+      NULL
     }
   )
+  if (is.null(resp)) {
+    return(invisible(NULL))
+  }
+
+  cli::cli_alert_success("API is reachable")
+  total <- tryCatch(
+    httr2::resp_body_json(resp)$totalHits %||% "unknown",
+    error = function(e) {
+      cli::cli_alert_warning("Reachable, but the response was not valid JSON")
+      NULL
+    }
+  )
+  if (!is.null(total)) {
+    cli::cli_alert_info("Total publications in archive: {.val {total}}")
+  }
 }

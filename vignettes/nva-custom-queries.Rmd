@@ -1,0 +1,139 @@
+---
+title: "Custom API queries"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Custom API queries}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r}
+#| label: setup
+library(nva)
+```
+
+The wrapper functions in nva cover the most common endpoints, but the NVA API has far more surface area than any single package can reasonably wrap.
+When you need an endpoint that doesn't have a dedicated function, `nva_req()` gives you a pre-configured starting point.
+
+## The base request
+
+`nva_req()` returns an [httr2 request](https://httr2.r-lib.org/) with the correct base URL, authentication, and error handling already wired up.
+Build on it with httr2's pipe-friendly interface:
+
+```{r}
+#| label: base-req
+#| eval: false
+nva_req()
+#> <httr2_request>
+#> GET https://api.nva.unit.no
+#> Headers:
+#> • Accept: 'application/json'
+#> Body: empty
+```
+
+## Building a custom query
+
+Say you need to hit the `/cristin/result` endpoint — not currently wrapped by nva.
+Start with `nva_req()`, append the path, add query parameters, and perform:
+
+```{r}
+#| label: custom-query
+#| eval: false
+library(httr2)
+
+resp <- nva_req() |>
+  req_url_path_append("cristin", "result") |>
+  req_url_query(
+    title = "brain",
+    institution = "185.90.0.0",
+    per_page = 5
+  ) |>
+  req_perform() |>
+  resp_body_json()
+```
+
+That's the entire pattern.
+Every wrapper function in this package is doing exactly this under the hood — `nva_req()` plus path and query parameters.
+
+## POST requests
+
+For endpoints that accept a body (creating publications, uploading files), switch the method and add JSON:
+
+```{r}
+#| label: post-example
+#| eval: false
+nva_req() |>
+  req_url_path_append("publication") |>
+  req_method("POST") |>
+  req_body_json(list(
+    entityDescription = list(
+      mainTitle = "My publication",
+      type = "EntityDescription"
+    )
+  )) |>
+  req_perform() |>
+  resp_body_json()
+```
+
+## Versioned endpoints
+
+Some endpoints support version negotiation through the Accept header.
+Override it when needed:
+
+```{r}
+#| label: versioned
+#| eval: false
+nva_req() |>
+  req_url_path_append("cristin", "organization", "185.90.0.0") |>
+  req_headers(Accept = "application/json; version=2023-05-26") |>
+  req_perform() |>
+  resp_body_json()
+```
+
+## Error handling
+
+`nva_req()` includes automatic error parsing — when the API returns an error, you get a readable message instead of raw JSON.
+For custom retry logic or different error behavior, override with httr2's tools:
+
+```{r}
+#| label: error-handling
+#| eval: false
+nva_req() |>
+  req_url_path_append("search", "resources") |>
+  req_url_query(query = "neuroscience") |>
+  req_retry(max_tries = 3) |>
+  req_perform() |>
+  resp_body_json()
+```
+
+## Switching environments
+
+`nva_req()` respects the `NVA_API_ENV` environment variable.
+Set it to `"test"` to hit the sandbox:
+
+```{r}
+#| label: env-switch
+#| eval: false
+withr::with_envvar(c(NVA_API_ENV = "test"), {
+  nva_req() |>
+    req_url_path_append("search", "resources") |>
+    req_url_query(query = "test", results = 1) |>
+    req_perform() |>
+    resp_body_json()
+})
+```
+
+## API reference
+
+For the full list of available endpoints, parameters, and response schemas, see the [NVA Swagger documentation](https://swagger-ui.nva.unit.no/#/publication/%7BpublicationIdentifier%7D).
+
+The Swagger docs are the authoritative reference for what the API can do.
+If you find an endpoint there that would benefit from a dedicated wrapper function in this package, [open an issue](https://github.com/capro-uio/nva/issues).
