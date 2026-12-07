@@ -28,7 +28,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item Center for Lifespan Changes in Brain and Cognition (LCBC), University of Oslo [copyright holder]
+  \item CAPRO - Capture and Processing of Lifescience data for Social Sciences and Humanities [copyright holder]
 }
 
 }

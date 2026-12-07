@@ -1,6 +1,6 @@
 # MIT License
 
-Copyright (c) 2026 Athanasia Mo Mowinckel
+Copyright (c) 2026 CAPRO - Capture and Processing of Lifescience data for Social Sciences and Humanities
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
