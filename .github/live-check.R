@@ -94,4 +94,34 @@ check(
   function(x) !is.null(x$scientificValue)
 )
 
+# The nva-custom-queries vignette documents reaching unwrapped endpoints with
+# nva_req(). Its chunks are eval: false, so this is what stops that pattern
+# rotting: a stale example previously documented an endpoint no bearer token
+# can reach.
+page <- check(
+  "custom query via nva_req",
+  nva_req() |>
+    httr2::req_url_path_append("cristin", "project") |>
+    httr2::req_url_query(title = "brain", results = 2) |>
+    httr2::req_perform() |>
+    httr2::resp_body_json(),
+  function(x) length(x$hits) == 2 && x$size > 0 && !is.null(x$nextResults)
+)
+
+check(
+  "following nextResults with req_url keeps auth",
+  nva_req() |>
+    httr2::req_url(page$nextResults) |>
+    httr2::req_perform() |>
+    httr2::resp_body_json(),
+  function(x) {
+    length(x$hits) == 2 &&
+      length(intersect(
+        vapply(x$hits, function(h) h$id, character(1)),
+        vapply(page$hits, function(h) h$id, character(1))
+      )) ==
+        0
+  }
+)
+
 cat("Live check passed for", Sys.getenv("NVA_API_ENV", "production"), "\n")

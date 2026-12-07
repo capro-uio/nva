@@ -17,12 +17,19 @@ nva_base_url <- function() {
 
 #' Build a base NVA API request
 #'
-#' Creates an [httr2::request] pre-configured with the correct
-#' base URL, authentication, and error handling. Use this as a
-#' starting point for custom API calls not covered by other
-#' package functions.
+#' Creates an [httr2::request] pre-configured with the correct base URL,
+#' authentication, user agent, retries and error handling. Use this as a
+#' starting point for API calls not covered by another function in this
+#' package; see `vignette("nva-custom-queries")`.
+#'
+#' Identifiers interpolated into the path must be percent-encoded with
+#' `utils::URLencode(id, reserved = TRUE)`, because
+#' [httr2::req_url_path_append()] does not escape its arguments: an identifier
+#' containing `#` would otherwise silently truncate the path and fetch a
+#' different record.
 #'
 #' @return An `httr2_request` object.
+#' @seealso [nva_req_write()] for requests that are not safe to retry.
 #' @export
 #' @examples
 #' nva_req()
@@ -37,13 +44,19 @@ nva_req <- function() {
     httr2::req_error(body = nva_error_body)
 }
 
-#' Build a base request for a write endpoint
+#' Build a base NVA API request for a write endpoint
 #'
-#' Same as [nva_req()], but only a 429 is retried. httr2 also treats 503 as
-#' transient, which is safe for a read and not for a `POST`: a gateway that
-#' returns 503 after the record was created would duplicate it on retry.
+#' Like [nva_req()], but only rate limiting (HTTP 429) is retried. httr2 also
+#' treats HTTP 503 as transient, which is safe for a read and not for a write:
+#' a gateway that returns 503 after the record was already created would
+#' duplicate it on retry. Use this instead of [nva_req()] for any request that
+#' is not safe to repeat.
 #'
-#' @noRd
+#' @return An `httr2_request` object.
+#' @seealso [nva_req()] for read requests.
+#' @export
+#' @examples
+#' nva_req_write()
 nva_req_write <- function() {
   httr2::req_retry(
     nva_req(),

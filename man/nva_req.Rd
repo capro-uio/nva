@@ -10,11 +10,21 @@ nva_req()
 An \code{httr2_request} object.
 }
 \description{
-Creates an \link[httr2:request]{httr2::request} pre-configured with the correct
-base URL, authentication, and error handling. Use this as a
-starting point for custom API calls not covered by other
-package functions.
+Creates an \link[httr2:request]{httr2::request} pre-configured with the correct base URL,
+authentication, user agent, retries and error handling. Use this as a
+starting point for API calls not covered by another function in this
+package; see \code{vignette("nva-custom-queries")}.
+}
+\details{
+Identifiers interpolated into the path must be percent-encoded with
+\code{utils::URLencode(id, reserved = TRUE)}, because
+\code{\link[httr2:req_url_path_append]{httr2::req_url_path_append()}} does not escape its arguments: an identifier
+containing \verb{#} would otherwise silently truncate the path and fetch a
+different record.
 }
 \examples{
 nva_req()
+}
+\seealso{
+\code{\link[=nva_req_write]{nva_req_write()}} for requests that are not safe to retry.
 }

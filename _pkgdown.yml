@@ -57,3 +57,4 @@ reference:
   - nva_sitrep
   - nva_base_url
   - nva_req
+  - nva_req_write

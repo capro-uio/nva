@@ -25,7 +25,7 @@ When you need an endpoint that doesn't have a dedicated function, `nva_req()` gi
 
 ## The base request
 
-`nva_req()` returns an [httr2 request](https://httr2.r-lib.org/) with the correct base URL, authentication, and error handling already wired up.
+`nva_req()` returns an [httr2 request](https://httr2.r-lib.org/) with the correct base URL, authentication, user agent, retries and error handling already wired up.
 Build on it with httr2's pipe-friendly interface:
 
 ```{r}
@@ -41,7 +41,7 @@ nva_req()
 
 ## Building a custom query
 
-Say you need to hit the `/cristin/result` endpoint — not currently wrapped by nva.
+Say you want Cristin projects, which this package does not wrap.
 Start with `nva_req()`, append the path, add query parameters, and perform:
 
 ```{r}
@@ -49,28 +49,99 @@ Start with `nva_req()`, append the path, add query parameters, and perform:
 #| eval: false
 library(httr2)
 
-resp <- nva_req() |>
-  req_url_path_append("cristin", "result") |>
-  req_url_query(
-    title = "brain",
-    institution = "185.90.0.0",
-    per_page = 5
-  ) |>
+projects <- nva_req() |>
+  req_url_path_append("cristin", "project") |>
+  req_url_query(title = "brain", results = 5) |>
   req_perform() |>
   resp_body_json()
+
+projects$size
+#> [1] 1665
 ```
 
 That's the entire pattern.
 Every wrapper function in this package is doing exactly this under the hood — `nva_req()` plus path and query parameters.
 
-## POST requests
+When you pass a parameter an endpoint doesn't recognise, the API replies with the full list of ones it accepts, which is the fastest way to discover what a Cristin endpoint supports:
 
-For endpoints that accept a body (creating publications, uploading files), switch the method and add JSON:
+```{r}
+#| label: discover-params
+#| eval: false
+nva_req() |>
+  req_url_path_append("cristin", "project") |>
+  req_url_query(nonsense = 1) |>
+  req_perform()
+#> Error in `req_perform()`:
+#> ! HTTP 400 Bad Request.
+#> • Bad Request: Invalid query parameter supplied. Valid parameters:
+#>   ['approval_reference_id', 'approved_by', 'biobank', 'category', 'creator',
+#>   'cristinId', 'depth', 'funding', 'funding_source', 'grantId', 'institution',
+#>   'keyword', 'language', 'modified_since', 'multiple', 'name', 'organization',
+#>   'page', 'participant', 'project_manager', 'query', 'results', 'sort',
+#>   'status', 'title', 'unit', 'user']
+```
+
+## Identifiers in the path must be encoded
+
+`req_url_path_append()` does **not** escape its arguments.
+An identifier containing `#`, `?` or a space will change the request rather than fail:
+
+```{r}
+#| label: encoding-trap
+#| eval: false
+# WRONG: everything from the # onwards is dropped, so this silently
+# fetches /publication/0198cc4a1cb3 instead
+nva_req() |>
+  req_url_path_append("publication", "0198cc4a1cb3#fragment")
+
+# RIGHT
+nva_req() |>
+  req_url_path_append(
+    "publication",
+    utils::URLencode("0198cc4a1cb3#fragment", reserved = TRUE)
+  )
+```
+
+Real NVA identifiers are UUIDs and dotted numbers, which need no escaping, so this matters mainly for values that reached you from a spreadsheet or a URL.
+Encode anything you did not construct yourself.
+
+## Paging through results
+
+Search responses carry the URL of the next page, so you can follow it rather than compute offsets:
+
+```{r}
+#| label: pagination
+#| eval: false
+page <- nva_req() |>
+  req_url_path_append("cristin", "project") |>
+  req_url_query(title = "brain", results = 100) |>
+  req_perform() |>
+  resp_body_json()
+
+all_hits <- page$hits
+while (!is.null(page$nextResults)) {
+  page <- nva_req() |>
+    req_url(page$nextResults) |>
+    req_perform() |>
+    resp_body_json()
+  all_hits <- c(all_hits, page$hits)
+}
+```
+
+`req_url()` replaces the URL but keeps everything `nva_req()` configured, so the
+follow-up request is still authenticated and still parses errors the same way.
+
+The wrapper functions expose the same thing as attributes: `attr(results, "next_results")` and `attr(results, "total_hits")`.
+
+## POST and other writes
+
+For a request that is not safe to repeat, use `nva_req_write()` rather than `nva_req()`.
+Both are identical except that `nva_req()` retries HTTP 503, which the API may return *after* a record was created — retrying would then create it twice:
 
 ```{r}
 #| label: post-example
 #| eval: false
-nva_req() |>
+nva_req_write() |>
   req_url_path_append("publication") |>
   req_method("POST") |>
   req_body_json(list(
@@ -100,19 +171,36 @@ nva_req() |>
 
 ## Error handling
 
-`nva_req()` includes automatic error parsing — when the API returns an error, you get a readable message instead of raw JSON.
-For custom retry logic or different error behavior, override with httr2's tools:
+`nva_req()` parses API errors into readable messages, so a failed request reports the API's own `detail` rather than raw JSON.
+Override the behaviour with httr2's tools when you want to inspect a response instead of erroring:
 
 ```{r}
 #| label: error-handling
 #| eval: false
-nva_req() |>
+resp <- nva_req() |>
   req_url_path_append("search", "resources") |>
   req_url_query(query = "neuroscience") |>
-  req_retry(max_tries = 3) |>
-  req_perform() |>
-  resp_body_json()
+  req_error(is_error = function(resp) FALSE) |>
+  req_perform()
+
+resp_status(resp)
 ```
+
+## What your credentials can reach
+
+Not every endpoint is open to every client, and the API signals the two cases differently.
+Knowing which you have saves a lot of guessing:
+
+| Response | Meaning | What to do |
+|---|---|---|
+| `401 Unauthorized` or `403 Forbidden` | The token was accepted, but your client's scopes don't cover this endpoint. | Ask Sikt to add the scope to your client. |
+| `403` with `Invalid key=value pair ... in Authorization header` | The endpoint expects AWS SigV4 request signing, not a bearer token. No OAuth client reaches it, whatever its scopes. | Nothing — these routes are for internal callers. |
+
+Your token's granted scopes are visible in its `scope` claim.
+Standard external ("third-party") credentials typically carry only
+`https://api.nva.unit.no/scopes/third-party/publication-read`, which is enough
+for every read endpoint this package wraps, but not for the customer-scoped
+search, publication creation or file upload functions.
 
 ## Switching environments
 
@@ -131,9 +219,11 @@ withr::with_envvar(c(NVA_API_ENV = "test"), {
 })
 ```
 
+Credentials are issued per environment, so switch credentials with `nva_auth_file()` rather than changing `NVA_API_ENV` alone.
+
 ## API reference
 
-For the full list of available endpoints, parameters, and response schemas, see the [NVA Swagger documentation](https://swagger-ui.nva.unit.no/#/publication/%7BpublicationIdentifier%7D).
+For the full list of available endpoints, parameters, and response schemas, see the [NVA Swagger documentation](https://swagger-ui.nva.unit.no/).
 
 The Swagger docs are the authoritative reference for what the API can do.
 If you find an endpoint there that would benefit from a dedicated wrapper function in this package, [open an issue](https://github.com/capro-uio/nva/issues).
