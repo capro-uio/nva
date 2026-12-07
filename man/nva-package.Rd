@@ -28,7 +28,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item CAPRO - Capture and Processing of Lifescience data for Social Sciences and Humanities [copyright holder]
+  \item Capture and Processing of Lifescience data for Social Sciences and Humanities (CAPRO), University of Oslo [copyright holder]
 }
 
 }

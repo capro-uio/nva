@@ -4,7 +4,7 @@ Version: 0.1.0
 Authors@R: c(
     person("Athanasia M.", "Mowinckel", , "a.m.mowinckel@psykologi.uio.no", role = c("aut", "cre"),
         comment = c(ORCID = "0000-0002-5756-0223")),
-    person("CAPRO - Capture and Processing of Lifescience data for Social Sciences and Humanities",
+    person("Capture and Processing of Lifescience data for Social Sciences and Humanities (CAPRO), University of Oslo",
         role = "cph"))
 Description: Provides an 'R' interface to the Nasjonalt Vitenarkiv
     ('NVA') Application Programming Interface (API) maintained by 'Sikt'
