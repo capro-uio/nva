@@ -101,6 +101,8 @@ When you have an identifier, go straight to it:
 #| label: pub-by-id
 #| cassette: true
 pub <- nva_publication("0198cc4a1cb3-62cd9b58-5e5f-48ca-87a7-aad47164250e")
+pub
+
 pub$entityDescription$mainTitle
 pub$status
 ```
@@ -129,15 +131,39 @@ Look up a specific person by their Cristin identifier:
 #| label: person-by-id
 #| cassette: true
 person <- nva_person("1234")
+person
+```
+
+Single records print a formatted summary. The underlying object is the API's
+own nested list, so anything the API returns is still reachable:
+
+```{r}
+#| label: person-fields
 person$names
 length(person$affiliations)
+```
+
+### Person preferences
+
+Researchers can promote selected publications on their NVA profile.
+`nva_person_preferences()` returns those choices, and takes the full person
+URI rather than the bare identifier:
+
+```{r}
+#| label: person-preferences
+#| cassette: true
+nva_person_preferences(
+  file.path(nva_base_url(), "cristin", "person", person$identifiers[[1]]$value)
+)
 ```
 
 ## Organizations
 
 ### Searching
 
-Search by name, with control over how deep into the organizational tree you go:
+Search by name, with control over how deep into the organizational tree you go.
+Note that the API matches a single term: `query = "Psykologisk institutt"`
+returns nothing, while `query = "Psykologisk"` finds the units.
 
 ```{r}
 #| label: org-search
@@ -159,8 +185,9 @@ Fetch a specific organization by its Cristin identifier:
 #| label: org-by-id
 #| cassette: true
 uio <- nva_organization("185.90.0.0")
+uio
+
 uio$labels
-uio$acronym
 length(uio$hasPart)
 ```
 

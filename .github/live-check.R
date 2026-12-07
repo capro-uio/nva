@@ -61,7 +61,7 @@ check(
 check(
   "person preferences",
   nva_person_preferences(
-    paste0(nva_base_url(), "/cristin/person/", persons$cristin_id[1])
+    file.path(nva_base_url(), "cristin", "person", persons$cristin_id[1])
   ),
   function(x) !is.null(x$personId)
 )

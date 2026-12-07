@@ -30,6 +30,11 @@
   client actually receives, which still pins the request this package builds.
 * Requires R >= 4.4, which the native pipe and base `%||%` already assumed.
 * API requests identify themselves with a user agent and retry up to 3 times.
+* `vignette("nva-auth")` now documents the scopes each function needs and the
+  four-step file upload, including the `PUT` the caller performs and where the
+  `ETag` comes from. Every exported function is covered by a vignette.
+* `vignette("nva-custom-queries")` shows combining the package's functions with
+  httr2 directly, and its examples are recorded rather than static.
 * Added `nva_req_write()` for custom requests that are not safe to repeat, and
   documented reaching unwrapped endpoints in `vignette("nva-custom-queries")`:
   path encoding, following `nextResults` with `httr2::req_url()`, and how to

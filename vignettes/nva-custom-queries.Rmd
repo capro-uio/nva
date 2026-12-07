@@ -9,10 +9,23 @@ vignette: >
 
 ```{r}
 #| include: false
+has_vcr <- requireNamespace("vcr", quietly = TRUE)
+
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
+
+if (has_vcr) {
+  invisible(vcr::vcr_configure(
+    filter_request_headers = list(Authorization = "Bearer mock-token"),
+    filter_sensitive_data = list(
+      "<<<NVA_CLIENT_ID>>>" = Sys.getenv("NVA_CLIENT_ID", ""),
+      "<<<NVA_CLIENT_SECRET>>>" = Sys.getenv("NVA_CLIENT_SECRET", "")
+    )
+  ))
+  vcr::setup_knitr()
+}
 ```
 
 ```{r}
@@ -80,6 +93,60 @@ nva_req() |>
 #>   'page', 'participant', 'project_manager', 'query', 'results', 'sort',
 #>   'status', 'title', 'unit', 'user']
 ```
+
+## Combining nva with httr2
+
+The two halves work together: use this package's functions for the endpoints it
+wraps, and `nva_req()` for the ones it doesn't. The identifiers that come back
+from a wrapper are exactly what a custom request needs.
+
+Cristin projects have no wrapper, so finding someone's projects means looking
+the person up with `nva_persons()` and then querying the projects endpoint
+yourself:
+
+```{r}
+#| label: combine-person-projects
+#| eval: !expr has_vcr
+#| cassette: true
+library(httr2)
+
+people <- nva_persons(name = "Mowinckel")
+me <- people[people$first_name == "Athanasia Monika", ]
+me$cristin_id
+
+projects <- nva_req() |>
+  req_url_path_append("cristin", "project") |>
+  req_url_query(participant = me$cristin_id, results = 5) |>
+  req_perform() |>
+  resp_body_json()
+
+projects$size
+vapply(projects$hits, function(project) project$title, character(1))
+```
+
+The same pattern fills in fields the search data frame does not carry. The
+columns are deliberately few, so when you need something else — an abstract,
+funding, the full contributor list — fetch the records the search identified:
+
+```{r}
+#| label: combine-enrich
+#| eval: !expr has_vcr
+#| cassette: true
+results <- nva_search(query = "hippocampus", results = 2)
+
+abstracts <- vapply(results$identifier, function(id) {
+  publication <- nva_req() |>
+    req_url_path_append("publication", id) |>
+    req_perform() |>
+    resp_body_json()
+  publication$entityDescription$abstract %||% NA_character_
+}, character(1))
+
+substr(unname(abstracts), 1, 60)
+```
+
+`nva_publication()` would do the fetch just as well here; `nva_req()` is what
+you reach for when the endpoint has no wrapper at all.
 
 ## Identifiers in the path must be encoded
 
