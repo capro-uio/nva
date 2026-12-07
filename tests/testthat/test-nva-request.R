@@ -88,7 +88,7 @@ describe("nva_req", {
     withr::local_envvar(NVA_API_ENV = "test")
     vcr::use_cassette("publication-404", {
       expect_error(
-        nva_publication("bogus-id"),
+        nva_publication("00000000aaaa-00000000-0000-0000-0000-000000000000"),
         "Not Found: Publication not found"
       )
     })

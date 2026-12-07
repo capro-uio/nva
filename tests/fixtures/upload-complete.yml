@@ -1,6 +1,3 @@
-# Hand-written cassette: these endpoints need a customer/write-scoped
-# token, which the package's external credentials do not grant, so this
-# response could not be recorded live. Shapes follow the NVA API docs.
 http_interactions:
 - request:
     method: POST
@@ -8,16 +5,20 @@ http_interactions:
     body:
       string: '{"uploadId":"upload-abc","key":"key-xyz","parts":[{"partNumber":1,"eTag":"etag-1"}],"license":"https://creativecommons.org/licenses/by/4.0","fileType":"PublishedFile"}'
   response:
-    status: 200
+    status: 401
     headers:
-      content-type: application/json; charset=utf-8
+      content-type: application/json
+      content-length: '27'
+      date: Mon, 07 Dec 2026 12:03:36 GMT
+      x-amz-apigw-id: IA4H5H-cDoEEThQ=
+      x-amzn-requestid: 733fc786-dd94-4dd5-8a4b-f63d6880706c
+      x-amzn-errortype: UnauthorizedException
+      x-cache: Error from cloudfront
+      via: 1.1 1016c4ec68508b07b5535ff8dc3bdcc4.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN52-P1
+      x-amz-cf-id: gTyVsJC2e25sqKdi4YKU4EIgT58xJaomjH-tRdQqz1Z1VXpIOO0rcA==
     body:
-      string: |-
-        {
-          "identifier" : "82efaeb6-883f-45a4-9a4f-ccd71f7a14b8",
-          "fileType" : "PublishedFile",
-          "mimeType" : "application/pdf",
-          "size" : 1024
-        }
-  recorded_at: 2026-12-06 12:00:00
+      string: |
+        {"message":"Unauthorized"}
+  recorded_at: 2026-12-07 12:03:36
 recorded_with: VCR-vcr/2.1.0

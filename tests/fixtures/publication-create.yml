@@ -1,6 +1,3 @@
-# Hand-written cassette: these endpoints need a customer/write-scoped
-# token, which the package's external credentials do not grant, so this
-# response could not be recorded live. Shapes follow the NVA API docs.
 http_interactions:
 - request:
     method: POST
@@ -8,16 +5,20 @@ http_interactions:
     body:
       string: '{"entityDescription":{"mainTitle":"Test publication"}}'
   response:
-    status: 201
+    status: 401
     headers:
-      content-type: application/json; charset=utf-8
+      content-type: application/json
+      content-length: '27'
+      date: Mon, 07 Dec 2026 12:03:28 GMT
+      x-amz-apigw-id: IA4GuHq3joEEQ8A=
+      x-amzn-requestid: cebdf77b-894a-4590-98f0-b494462ce944
+      x-amzn-errortype: UnauthorizedException
+      x-cache: Error from cloudfront
+      via: 1.1 1016c4ec68508b07b5535ff8dc3bdcc4.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN52-P1
+      x-amz-cf-id: zGXlS_Bw85D-ltzNHYTOxrJ8PR_pE00s1YAlFvdkMtM4HwRC0TbZFA==
     body:
-      string: |-
-        {
-          "type" : "Publication",
-          "identifier" : "0198cc4a1cb3-62cd9b58-5e5f-48ca-87a7-aad47164250e",
-          "status" : "DRAFT",
-          "entityDescription" : { "mainTitle" : "Test publication" }
-        }
-  recorded_at: 2026-12-06 12:00:00
+      string: |
+        {"message":"Unauthorized"}
+  recorded_at: 2026-12-07 12:03:28
 recorded_with: VCR-vcr/2.1.0

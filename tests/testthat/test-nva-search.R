@@ -43,45 +43,20 @@ describe("nva_search", {
   })
 })
 
-describe("nva_search_customer", {
-  # The cassette for this endpoint is hand-written from the API docs: a
-  # customer/write-scoped token is needed to record it. These tests pin the
-  # request this package builds, not the real response shape.
-  it("builds the customer-scoped search request", {
+describe("customer-scoped search", {
+  # Needs an institution-scoped token this project does not hold; the
+  # cassettes record the API's real answer to an unprivileged client.
+  it("nva_search_customer builds the request", {
     withr::local_envvar(NVA_API_ENV = "test")
     vcr::use_cassette("search-customer", {
-      res <- nva_search_customer(results = 1)
+      expect_error(nva_search_customer(results = 1), "Unauthorized")
     })
-    expect_s3_class(res, "nva_search_result")
-    expect_identical(attr(res, "total_hits"), 1L)
-    expect_identical(res$title, "A customer-scoped publication")
   })
-})
 
-describe("nva_search_tickets", {
-  # The cassette for this endpoint is hand-written from the API docs: a
-  # customer/write-scoped token is needed to record it. These tests pin the
-  # request this package builds, not the real response shape.
-  it("builds the ticket search request", {
+  it("nva_search_tickets builds the request", {
     withr::local_envvar(NVA_API_ENV = "test")
     vcr::use_cassette("search-tickets", {
-      res <- nva_search_tickets(results = 1)
+      expect_error(nva_search_tickets(results = 1), "Unauthorized")
     })
-    expect_type(res, "list")
-    expect_identical(res$hits[[1]]$identifier, "ticket-001")
-  })
-})
-
-describe("nva_search_import_candidates", {
-  # The cassette for this endpoint is hand-written from the API docs: a
-  # customer/write-scoped token is needed to record it. These tests pin the
-  # request this package builds, not the real response shape.
-  it("builds the import-candidate search request", {
-    withr::local_envvar(NVA_API_ENV = "test")
-    vcr::use_cassette("search-import-candidates", {
-      res <- nva_search_import_candidates(results = 1)
-    })
-    expect_type(res, "list")
-    expect_identical(res$hits[[1]]$identifier, "candidate-001")
   })
 })

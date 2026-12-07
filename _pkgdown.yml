@@ -18,7 +18,6 @@ reference:
   - nva_search
   - nva_search_customer
   - nva_search_tickets
-  - nva_search_import_candidates
   - nva_publication
   - nva_publication_create
   - nva_publication_filelink

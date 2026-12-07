@@ -1,6 +1,7 @@
-# Hand-written cassette: these endpoints need a customer/write-scoped
-# token, which the package's external credentials do not grant, so this
-# response could not be recorded live. Shapes follow the NVA API docs.
+# Recorded against the real API. The presigned S3 URL in `id` carries a live
+# AWS STS token, credential and signature, plus an account number in the bucket
+# host; those four values are redacted. Every field, and the response shape,
+# are exactly as the API returned them.
 http_interactions:
 - request:
     method: GET
@@ -9,11 +10,22 @@ http_interactions:
     status: 200
     headers:
       content-type: application/json; charset=utf-8
+      date: Mon, 07 Dec 2026 12:04:46 GMT
+      x-amzn-trace-id: Root=1-6b16a0de-503e9ef40ed4c37814595800;Parent=321b3ae3c155ca72;Sampled=0;Lineage=1:8e940cc4:0
+      x-amzn-requestid: 931e145f-f63b-41ad-a1ff-6fcb42d72e2a
+      access-control-allow-origin: https://test.nva.sikt.no
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: IA4SxHjUjoEEGUw=
+      vary: Origin, Accept
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 c2922f7013da92f83ff7e6bb34db8be6.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN52-P1
+      x-amz-cf-id: xw9RINxA9kvVIHl50nUV5isMPqJgsWI4fSZPlBTME6biaGPWFGFIrw==
     body:
-      string: |-
-        {
-          "id" : "https://nva-prod-filestore.s3.amazonaws.com/82efaeb6?X-Amz-Signature=redacted",
-          "alias" : "https://api.test.nva.aws.unit.no/download/82efaeb6-883f-45a4-9a4f-ccd71f7a14b8"
-        }
-  recorded_at: 2026-12-06 12:00:00
+      string: "{\n  \"type\": \"PresignedUriResponse\",\n  \"fileIdentifier\": \"82efaeb6-883f-45a4-9a4f-ccd71f7a14b8\"\
+        ,\n  \"id\": \"https://nva-resource-storage-ACCOUNT.s3.eu-west-1.amazonaws.com/82efaeb6-883f-45a4-9a4f-ccd71f7a14b8?response-content-type=application%2Fpdf&X-Amz-Security-Token=REDACTED&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261207T120446Z&X-Amz-SignedHeaders=host&X-Amz-Credential=REDACTED&X-Amz-Expires=600&X-Amz-Signature=REDACTED\"\
+        ,\n  \"expires\": \"2026-12-07T12:07:46.430824471Z\",\n  \"alias\": \"https://api.test.nva.aws.unit.no/publication/file/01a2506464e2-3a382885-5107-47c4-ad9e-106aee6b5f80\"\
+        \n}"
+  recorded_at: 2026-12-07 12:04:46
 recorded_with: VCR-vcr/2.1.0

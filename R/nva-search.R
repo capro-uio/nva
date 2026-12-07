@@ -53,13 +53,7 @@ nva_search <- function(
     ),
     list(...)
   ))
-  res <- nva_req() |>
-    httr2::req_url_path_append("search", "resources") |>
-    httr2::req_url_query(!!!params) |>
-    httr2::req_perform() |>
-    httr2::resp_body_json()
-  df <- publications_to_df(res$hits)
-  new_nva_search_result(df, res$totalHits, res$nextResults)
+  search_publications(c("search", "resources"), params)
 }
 
 #' Search customer resources
@@ -85,13 +79,7 @@ nva_search_customer <- function(query = NULL, results = 10, from = 0, ...) {
     list(query = query, results = results, from = from),
     list(...)
   ))
-  res <- nva_req() |>
-    httr2::req_url_path_append("search", "customer", "resources") |>
-    httr2::req_url_query(!!!params) |>
-    httr2::req_perform() |>
-    httr2::resp_body_json()
-  df <- publications_to_df(res$hits)
-  new_nva_search_result(df, res$totalHits, res$nextResults)
+  search_publications(c("search", "customer", "resources"), params)
 }
 
 #' Search tickets
@@ -120,29 +108,29 @@ nva_search_tickets <- function(...) {
     httr2::resp_body_json()
 }
 
-#' Search import candidates
+#' Perform a publication search and shape the response
 #'
-#' Search import candidates from external sources (Scopus, Cristin).
+#' [nva_search()] and [nva_search_customer()] differ only in the path they
+#' query, so the request and the parsing live here.
 #'
-#' @note Requires a customer/write-scoped API token.
-#' Standard external credentials (web client) are not sufficient.
-#'
-#' @param ... Query parameters passed to the API (e.g., `query`,
-#'   `doi`, `category`, `contributor`, `import_status`,
-#'   `top_level_organization`, `results`, `from`).
-#' @return A list with search results.
-#' @export
-#' @examples
-#' \dontrun{
-#' nva_search_import_candidates(query = "climate", results = 5)
-#' }
-nva_search_import_candidates <- function(...) {
-  params <- list(...)
-  nva_req() |>
-    httr2::req_url_path_append("search", "import-candidates2") |>
+#' @param segments Character vector of URL path segments.
+#' @param params Named list of query parameters.
+#' @return An `nva_search_result` data frame.
+#' @noRd
+search_publications <- function(segments, params) {
+  req <- do.call(
+    httr2::req_url_path_append,
+    c(list(nva_req()), as.list(segments))
+  )
+  res <- req |>
     httr2::req_url_query(!!!params) |>
     httr2::req_perform() |>
     httr2::resp_body_json()
+  new_nva_search_result(
+    publications_to_df(res$hits),
+    res$totalHits,
+    res$nextResults
+  )
 }
 
 #' @noRd

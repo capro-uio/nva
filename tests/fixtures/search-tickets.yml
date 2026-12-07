@@ -1,23 +1,22 @@
-# Hand-written cassette: these endpoints need a customer/write-scoped
-# token, which the package's external credentials do not grant, so this
-# response could not be recorded live. Shapes follow the NVA API docs.
 http_interactions:
 - request:
     method: GET
     uri: https://api.test.nva.aws.unit.no/search/customer/tickets?results=1
   response:
-    status: 200
+    status: 401
     headers:
-      content-type: application/json; charset=utf-8
+      content-type: application/json
+      content-length: '27'
+      date: Mon, 07 Dec 2026 12:03:36 GMT
+      x-amz-apigw-id: IA4H7F9PjoEEZ0w=
+      x-amzn-requestid: 901a656b-1390-4f3b-913a-a83b1d273083
+      x-amzn-errortype: UnauthorizedException
+      x-cache: Error from cloudfront
+      via: 1.1 1016c4ec68508b07b5535ff8dc3bdcc4.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN52-P1
+      x-amz-cf-id: GjtoCBQmjszY_wgSPMghdHSegUWht0dLAd-Psp_q4W3fAfwrKlnudA==
     body:
-      string: |-
-        {
-          "totalHits" : 1,
-          "hits" : [ {
-            "type" : "PublishingRequest",
-            "status" : "Pending",
-            "identifier" : "ticket-001"
-          } ]
-        }
-  recorded_at: 2026-12-06 12:00:00
+      string: |
+        {"message":"Unauthorized"}
+  recorded_at: 2026-12-07 12:03:36
 recorded_with: VCR-vcr/2.1.0

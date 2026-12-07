@@ -23,6 +23,11 @@
   a record was created cannot duplicate it.
 * `vcr`, `withr` and `tibble` are used conditionally, so the package checks
   cleanly with only its hard dependencies installed.
+* Removed `nva_search_import_candidates()`. Its endpoint requires AWS request
+  signing rather than a bearer token, so no OAuth client could call it.
+* Every test fixture is a recording of a real API response. The write and
+  institution-scoped endpoints are recorded as the refusal an unprivileged
+  client actually receives, which still pins the request this package builds.
 * Requires R >= 4.4, which the native pipe and base `%||%` already assumed.
 * API requests identify themselves with a user agent and retry up to 3 times.
 * Added `nva_req_write()` for custom requests that are not safe to repeat, and

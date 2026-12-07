@@ -57,8 +57,14 @@ describe("sitrep_check_connectivity", {
   })
 
   it("separates a reachable API from an unparseable response", {
+    # The API always answers with JSON, so there is nothing to record here: a
+    # proxy sign-in page or a truncated body is simulated instead.
     withr::local_envvar(NVA_API_ENV = "test")
-    vcr::use_cassette("sitrep-bad-body", {
+    local_mocked_bindings(
+      resp_body_json = function(...) stop("not json"),
+      .package = "httr2"
+    )
+    vcr::use_cassette("sitrep-connectivity-ok", {
       msgs <- paste(
         capture_messages(sitrep_check_connectivity()),
         collapse = "\n"
