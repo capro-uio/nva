@@ -5,6 +5,10 @@
 
 <!-- badges: start -->
 
+<!-- Add the CRAN status badge once the package is accepted; until then the
+     CRAN URL is a dead link and fails the urlchecker gate:
+     [![CRAN status](https://www.r-pkg.org/badges/version/nva)](https://CRAN.R-project.org/package=nva) -->
+
 [![R-CMD-check](https://github.com/capro-uio/nva/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/capro-uio/nva/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html)
@@ -24,7 +28,7 @@ Install the released version from CRAN:
 install.packages("nva")
 ```
 
-Or install the development version from GitHub:
+Or the development version from GitHub:
 
 ``` r
 # install.packages("pak")
@@ -33,8 +37,8 @@ pak::pak("capro-uio/nva")
 
 ## Quick start
 
-Most endpoints work without authentication. Search, look things up, get
-results back as lists:
+No credentials needed to read: searching and record lookups work on a
+bare install. Results come back as data frames:
 
 ``` r
 library(nva)
@@ -46,8 +50,14 @@ nva_person("1234")
 nva_organization("185.90.0.0")
 ```
 
-For write operations or to avoid throttling, you’ll need API
-credentials. See `vignette("nva-auth")` for setup details.
+Credentials are only needed for creating publications, uploading files
+and the institution-scoped endpoints — and to avoid throttling on heavy
+use. See `vignette("nva-auth")` for setup details.
+
+Any endpoint this package does not wrap is still reachable: `nva_req()`
+returns a pre-configured [httr2](https://httr2.r-lib.org/) request with
+the base URL, authentication and error handling already wired up. See
+`vignette("nva-custom-queries")`.
 
 ## Diagnostics
 

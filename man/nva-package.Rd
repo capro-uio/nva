@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
 
-Provides an 'R' interface to the Nasjonalt Vitenarkiv ('NVA') Application Programming Interface (API) maintained by 'Sikt' (Norwegian Agency for Shared Services in Education and Research). Supports searching and retrieving publications, persons, organizations and publication channels from the Norwegian national research archive, and creating publications and uploading files for authorized users. Requires API credentials obtained from 'Sikt' to access the API.
+Provides an 'R' interface to the Nasjonalt Vitenarkiv ('NVA') Application Programming Interface (API) maintained by 'Sikt' (Norwegian Agency for Shared Services in Education and Research). Supports searching and retrieving publications, persons, organizations and publication channels from the Norwegian national research archive. Searching and retrieving records needs no credentials; creating publications, uploading files and the institution-scoped endpoints need API credentials obtained from 'Sikt'. Results are returned as data frames, and any endpoint the package does not wrap can be reached directly with the pre-configured request object.
 }
 \seealso{
 Useful links:
