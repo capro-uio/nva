@@ -35,6 +35,10 @@
   `ETag` comes from. Every exported function is covered by a vignette.
 * `vignette("nva-custom-queries")` shows combining the package's functions with
   httr2 directly, and its examples are recorded rather than static.
+* Added an "Exploring the archive" article to the package website, showing
+  publication trends, server-side facets and a co-authorship network. It is a
+  pkgdown article rather than a vignette, so the plotting packages it uses are
+  installed by the site workflow and are not dependencies of nva.
 * Added `nva_req_write()` for custom requests that are not safe to repeat, and
   documented reaching unwrapped endpoints in `vignette("nva-custom-queries")`:
   path encoding, following `nextResults` with `httr2::req_url()`, and how to

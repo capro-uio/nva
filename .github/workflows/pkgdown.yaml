@@ -32,7 +32,13 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, local::.
+          # ggplot2, dplyr and igraph are used only by
+          # vignettes/articles/exploring-the-archive.Rmd. They are deliberately
+          # not package dependencies: the article is built here, not by
+          # R CMD check, and nva itself needs none of them.
+          extra-packages: >
+            any::pkgdown, local::.,
+            any::ggplot2, any::dplyr, any::igraph
           needs: website
 
       - name: Build site

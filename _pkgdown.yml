@@ -11,6 +11,11 @@ articles:
   - nva-search
   - nva-custom-queries
 
+- title: "Showcase"
+  desc: "What the data looks like once you have it"
+  contents:
+  - "articles/exploring-the-archive"
+
 reference:
 - title: "Search and retrieve publications"
   desc: "Functions for searching and retrieving publication records"
