@@ -60,3 +60,25 @@ describe("customer-scoped search", {
     })
   })
 })
+
+describe("nva_search_export", {
+  # Recorded against production, where the archive holds the records this
+  # exports.
+  it("returns the CSV view as a data frame", {
+    withr::local_envvar(NVA_API_ENV = "production")
+    vcr::use_cassette("search-export", {
+      res <- nva_search_export(query = "hippocampus")
+    })
+    expect_s3_class(res, "data.frame")
+    expect_named(
+      res,
+      c("url", "title", "publicationDate", "type", "contributors")
+    )
+    expect_gt(nrow(res), 100)
+    # the byte order mark must not survive into the first column name
+    expect_identical(names(res)[1], "url")
+    expect_match(res$url[1], "^https://")
+    # the flattened contributor list is the reason to use this over nva_search()
+    expect_true(any(grepl(",", res$contributors, fixed = TRUE)))
+  })
+})

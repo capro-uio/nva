@@ -108,6 +108,43 @@ nva_search_tickets <- function(...) {
     httr2::resp_body_json()
 }
 
+#' Export search results as a table
+#'
+#' The API can return a search as a CSV table rather than JSON. It carries a
+#' flattened contributor list, which the data frame from [nva_search()] does
+#' not, at the cost of fewer other fields.
+#'
+#' The whole result set is exported at once, up to 1000 records: this endpoint
+#' ignores paging parameters, so there is no `results` or `from` here. Narrow
+#' the search itself if you need fewer, and use [nva_search()] with
+#' `next_results` if you need more than 1000.
+#'
+#' @param query Character. Free text search query.
+#' @param ... Additional query parameters passed to the API, as for
+#'   [nva_search()].
+#' @return A data frame with columns `url`, `title`, `publicationDate`,
+#'   `type` and `contributors`, as named by the API.
+#' @seealso [nva_search()] for the JSON search.
+#' @export
+#' @examplesIf requireNamespace("vcr", quietly = TRUE)
+#' \dontshow{vcr::insert_example_cassette("nva-search-export", package = "nva")}
+#' nva_search_export(query = "hippocampus")
+#' \dontshow{vcr::eject_cassette()}
+nva_search_export <- function(query = NULL, ...) {
+  params <- compact(c(list(query = query), list(...)))
+  csv <- nva_req() |>
+    httr2::req_url_path_append("search", "resources", "export") |>
+    httr2::req_url_query(!!!params) |>
+    httr2::req_perform() |>
+    httr2::resp_body_string()
+  # the API sends a UTF-8 byte order mark, which would otherwise end up in
+  # the first column name
+  csv <- sub("^\ufeff", "", csv)
+  ret <- utils::read.csv2(text = csv, stringsAsFactors = FALSE)
+  class(ret) <- c("tbl_df", "tbl", "data.frame")
+  ret
+}
+
 #' Perform a publication search and shape the response
 #'
 #' [nva_search()] and [nva_search_customer()] differ only in the path they

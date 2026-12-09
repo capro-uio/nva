@@ -84,6 +84,41 @@ check(
   function(x) nrow(x) == 2 && !anyNA(x$cristin_id)
 )
 
+# The test instance reports a total for the channel registry but serves no
+# records, so only production can be asked for rows. Both are still checked
+# for a well-formed, parseable response.
+expect_rows <- Sys.getenv("NVA_API_ENV", "production") != "test"
+
+channels <- check(
+  "channel search",
+  nva_channels("Nature", year = 2025, size = 5),
+  function(x) {
+    ok <- identical(
+      names(x),
+      c(
+        "identifier",
+        "name",
+        "type",
+        "scientific_value",
+        "print_issn",
+        "online_issn",
+        "year"
+      )
+    )
+    if (expect_rows) ok && nrow(x) == 5 && !anyNA(x$identifier) else ok
+  }
+)
+
+if (expect_rows) {
+  check(
+    "channel by identifier found through search",
+    nva_channel("serial-publication", channels$identifier[1], 2025),
+    function(x) !is.null(x$name) && !is.null(x$scientificValue)
+  )
+} else {
+  cat("skip: channel by identifier (test instance serves no channel records)\n")
+}
+
 check(
   "publication channel",
   nva_channel(
@@ -121,6 +156,42 @@ check(
         vapply(page$hits, function(h) h$id, character(1))
       )) ==
         0
+  }
+)
+
+projects <- check(
+  "project search",
+  nva_projects(query = "brain", results = 5),
+  function(x) nrow(x) == 5 && !anyNA(x$cristin_id) && !anyNA(x$title)
+)
+
+check(
+  "project by identifier found through search",
+  nva_project(projects$cristin_id[1]),
+  function(x) inherits(x, "nva_project") && !is.null(x$title)
+)
+
+check(
+  "organization projects",
+  nva_organization_projects("185.90.0.0", results = 3),
+  function(x) nrow(x) == 3 && !anyNA(x$cristin_id)
+)
+
+check(
+  "customer list",
+  nva_customers(),
+  function(x) nrow(x) > 100 && !anyNA(x$cristin_id) && is.logical(x$active)
+)
+
+check(
+  "csv export",
+  nva_search_export(query = "hippocampus"),
+  function(x) {
+    nrow(x) > 0 &&
+      identical(
+        names(x),
+        c("url", "title", "publicationDate", "type", "contributors")
+      )
   }
 )
 

@@ -1,0 +1,148 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.nva.unit.no/cristin/project/113
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '3499'
+      date: Wed, 09 Dec 2026 19:47:53 GMT
+      x-amzn-trace-id: Root=1-6b19b069-74c94ba931edeae328f6688c;Parent=2198c7bab8e91295;Sampled=0;Lineage=1:660e31a4:0
+      x-amzn-requestid: 13222555-2501-44c9-973c-75a7dc9e56ec
+      access-control-allow-origin: '*'
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: IIiAmF6rjoEEATQ=
+      vary: Origin, Accept
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 da5450da3c77ec35e2e65c71b689e396.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN56-P4
+      x-amz-cf-id: zvE9NWCU2d7VTp2YRfgVpbviCemSu-oUJZLc6vPouc4lp_6l4bDzaA==
+    body:
+      string: |-
+        {
+          "id" : "https://api.nva.unit.no/cristin/project/113",
+          "type" : "Project",
+          "identifiers" : [ {
+            "type" : "CristinIdentifier",
+            "value" : "113"
+          } ],
+          "title" : "The Spatial Embeddedness of Foreign Direct Investment. Investigating the complex dynamics of FDI for power, regional development and poverty",
+          "language" : "http://lexvo.org/id/iso639-3/eng",
+          "alternativeTitles" : [ ],
+          "startDate" : "2006-01-01T00:00:00Z",
+          "endDate" : "2009-12-31T00:00:00Z",
+          "funding" : [ {
+            "type" : "UnconfirmedFunding",
+            "source" : "https://api.nva.unit.no/cristin/funding-sources/NFR",
+            "labels" : {
+              "en" : "Research Council of Norway (RCN)",
+              "nb" : "Norges forskningsråd"
+            }
+          } ],
+          "coordinatingInstitution" : {
+            "type" : "Organization",
+            "id" : "https://api.nva.unit.no/cristin/organization/184.15.41.0",
+            "labels" : {
+              "en" : "Department of Geography",
+              "nb" : "Institutt for geografi"
+            }
+          },
+          "contributors" : [ {
+            "identity" : {
+              "type" : "Person",
+              "id" : "https://api.nva.unit.no/cristin/person/49012",
+              "firstName" : "Arnt",
+              "lastName" : "Fløysand"
+            },
+            "roles" : [ {
+              "type" : "ProjectManager",
+              "affiliation" : {
+                "type" : "Organization",
+                "id" : "https://api.nva.unit.no/cristin/organization/184.15.41.0",
+                "labels" : {
+                  "en" : "Department of Geography",
+                  "nb" : "Institutt for geografi"
+                }
+              }
+            } ]
+          }, {
+            "identity" : {
+              "type" : "Person",
+              "id" : "https://api.nva.unit.no/cristin/person/48211",
+              "firstName" : "Håvard",
+              "lastName" : "Haarstad"
+            },
+            "roles" : [ {
+              "type" : "ProjectParticipant",
+              "affiliation" : {
+                "type" : "Organization",
+                "id" : "https://api.nva.unit.no/cristin/organization/184.15.41.0",
+                "labels" : {
+                  "en" : "Department of Geography",
+                  "nb" : "Institutt for geografi"
+                }
+              }
+            } ]
+          }, {
+            "identity" : {
+              "type" : "Person",
+              "firstName" : "Jonathan",
+              "lastName" : "Barton"
+            },
+            "roles" : [ {
+              "type" : "ProjectParticipant",
+              "affiliation" : {
+                "type" : "Organization",
+                "id" : "https://api.nva.unit.no/cristin/organization/72500089.0.0.0",
+                "labels" : {
+                  "en" : "Pontifical Catholic University of Chile",
+                  "nb" : "Pontificia Universidad Católica de Chile"
+                }
+              }
+            } ]
+          } ],
+          "status" : "CONCLUDED",
+          "academicSummary" : { },
+          "popularScientificSummary" : { },
+          "published" : true,
+          "publishable" : true,
+          "created" : {
+            "date" : "2007-01-24T09:47:38Z"
+          },
+          "lastModified" : {
+            "date" : "2010-04-12T10:23:28Z"
+          },
+          "contactInfo" : {
+            "type" : "ContactInfo",
+            "email" : "arnt.floysand@geog.uib.no"
+          },
+          "method" : { },
+          "equipment" : { },
+          "projectCategories" : [ ],
+          "keywords" : [ ],
+          "externalSources" : [ ],
+          "relatedProjects" : [ ],
+          "institutionsResponsibleForResearch" : [ ],
+          "approvals" : [ ],
+          "creator" : {
+            "identity" : {
+              "type" : "Person",
+              "id" : "https://api.nva.unit.no/cristin/person/49012",
+              "firstName" : "Arnt",
+              "lastName" : "Fløysand"
+            },
+            "roles" : [ {
+              "type" : "ProjectCreator",
+              "affiliation" : {
+                "type" : "Organization",
+                "id" : "https://api.nva.unit.no/cristin/organization/184.0.0.0"
+              }
+            } ]
+          },
+          "clinicalTrialEligible" : false,
+          "@context" : "https://bibsysdev.github.io/src/project-context.json"
+        }
+  recorded_at: 2026-12-09 19:47:53
+recorded_with: VCR-vcr/2.1.0

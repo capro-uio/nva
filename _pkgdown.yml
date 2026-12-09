@@ -21,6 +21,7 @@ reference:
   desc: "Functions for searching and retrieving publication records"
   contents:
   - nva_search
+  - nva_search_export
   - nva_search_customer
   - nva_search_tickets
   - nva_publication
@@ -52,6 +53,19 @@ reference:
   desc: "Look up journals, series, and publishers"
   contents:
   - nva_channel
+  - nva_channels
+
+- title: "Research projects"
+  desc: "Functions for the Cristin project register"
+  contents:
+  - nva_projects
+  - nva_project
+  - nva_organization_projects
+
+- title: "Institutions"
+  desc: "Institutions registered in NVA"
+  contents:
+  - nva_customers
 
 - title: "Authentication and diagnostics"
   desc: "Functions for checking authentication and package setup"

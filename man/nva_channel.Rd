@@ -4,11 +4,15 @@
 \alias{nva_channel}
 \title{Look up a publication channel}
 \usage{
-nva_channel(type = c("serial-publication", "publisher"), id, year)
+nva_channel(
+  type = c("serial-publication", "journal", "series", "publisher"),
+  id,
+  year
+)
 }
 \arguments{
 \item{type}{Character. Channel type: one of \code{"serial-publication"}
-(journals and series) or \code{"publisher"}.}
+(journals and series), \code{"journal"}, \code{"series"} or \code{"publisher"}.}
 
 \item{id}{Character. The channel UUID.}
 
@@ -31,4 +35,7 @@ nva_channel(
 )
 \dontshow{vcr::eject_cassette()}
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=nva_channels]{nva_channels()}} to find a channel's identifier by name.
 }

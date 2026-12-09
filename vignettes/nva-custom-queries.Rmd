@@ -54,8 +54,10 @@ nva_req()
 
 ## Building a custom query
 
-Say you want Cristin projects, which this package does not wrap.
-Start with `nva_req()`, append the path, add query parameters, and perform:
+`nva_projects()` returns a data frame of the handful of fields most people
+want. The API returns around thirty per project, including summaries, funding
+and approvals. When you need one of the others, go to the endpoint directly:
+start with `nva_req()`, append the path, add query parameters, and perform.
 
 ```{r}
 #| label: custom-query
@@ -100,9 +102,10 @@ The two halves work together: use this package's functions for the endpoints it
 wraps, and `nva_req()` for the ones it doesn't. The identifiers that come back
 from a wrapper are exactly what a custom request needs.
 
-Cristin projects have no wrapper, so finding someone's projects means looking
-the person up with `nva_persons()` and then querying the projects endpoint
-yourself:
+`nva_persons()` finds the person and `nva_projects()` takes a `participant`,
+so this much needs no custom request. Going through `nva_req()` for the second
+step is what gives you the full project records rather than the six columns
+the data frame keeps:
 
 ```{r}
 #| label: combine-person-projects

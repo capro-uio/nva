@@ -99,6 +99,34 @@ nva_organization_persons <- function(id, ...) {
   new_nva_search_result(df, res$size, res$nextResults)
 }
 
+#' List projects coordinated by an organization
+#'
+#' @inheritParams nva_organization
+#' @param ... Additional query parameters (e.g., `page`, `results`).
+#' @inherit nva_projects return
+#' @seealso [nva_projects()] to search all projects.
+#' @export
+#' @examplesIf requireNamespace("vcr", quietly = TRUE)
+#' \dontshow{
+#'   vcr::insert_example_cassette("nva-organization-projects", package = "nva")
+#' }
+#' nva_organization_projects("185.90.0.0", results = 5)
+#' \dontshow{vcr::eject_cassette()}
+nva_organization_projects <- function(id, ...) {
+  params <- list(...)
+  res <- nva_req() |>
+    httr2::req_url_path_append(
+      "cristin",
+      "organization",
+      path_segment(id),
+      "projects"
+    ) |>
+    httr2::req_url_query(!!!params) |>
+    httr2::req_perform() |>
+    httr2::resp_body_json()
+  new_nva_search_result(projects_to_df(res$hits), res$size, res$nextResults)
+}
+
 #' @noRd
 new_nva_organization <- function(x) {
   structure(x, class = c("nva_organization", "list"))

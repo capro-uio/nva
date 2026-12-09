@@ -6,6 +6,20 @@
 * Added `nva_person()` and `nva_persons()` for person lookups.
 * Added `nva_organization()` and `nva_organizations()` for organization lookups.
 * Added `nva_sitrep()` for diagnostic checks.
+* Added `nva_projects()`, `nva_project()` and `nva_organization_projects()`
+  for the Cristin project register, which the package did not reach at all.
+* Added `nva_customers()`, listing the institutions registered in NVA with the
+  Cristin identifiers that the organization functions and `nva_search()`'s
+  `institution` filter expect.
+* Added `nva_search_export()`, the API's CSV view of a search. It carries a
+  flattened contributor list that `nva_search()` does not, exports the whole
+  result set up to 1000 records, and ignores paging parameters, so it takes
+  none.
+* Added `nva_channels()`, which searches the publication channel registry by
+  name. `nva_channel()` needs a channel identifier and nothing in the package
+  could find one, so the lookup it provides was unreachable in practice.
+  `nva_channel()` also accepts `"journal"` and `"series"`, which the endpoint
+  supports and the package previously rejected.
 * OAuth 2.0 client credentials authentication via `NVA_CLIENT_ID` / `NVA_CLIENT_SECRET`.
 * `nva_auth_file()` now also sets `NVA_TOKEN_URL` from the credentials file, so
   the token endpoint comes from SIKT rather than a hardcoded copy.
@@ -34,7 +48,9 @@
   four-step file upload, including the `PUT` the caller performs and where the
   `ETag` comes from. Every exported function is covered by a vignette.
 * `vignette("nva-custom-queries")` shows combining the package's functions with
-  httr2 directly, and its examples are recorded rather than static.
+  httr2 directly, and its examples are recorded rather than static. Its worked
+  example now explains that the raw endpoint gives the fields the tidy data
+  frame leaves behind, rather than claiming projects have no wrapper.
 * Cross-references written as `vignette("name")` now resolve to relative links
   on the package website, and remain runnable code in R's help. This needed the
   pkgdown site URL declared in DESCRIPTION, which also settles the site's

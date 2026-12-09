@@ -1,0 +1,36 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.nva.unit.no/cristin/project?query=zzzqqqnotathing
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '360'
+      date: Wed, 09 Dec 2026 19:47:44 GMT
+      x-amzn-trace-id: Root=1-6b19b060-61f50ddf67da22d86e5483c7;Parent=1b230fb6e9417f0c;Sampled=0;Lineage=1:da6bbf21:0
+      x-amzn-requestid: 04ba528e-d9a5-4730-bbeb-9bb758885932
+      access-control-allow-origin: '*'
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: IIh_NFP7joEEhBg=
+      vary: Origin, Accept
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 da5450da3c77ec35e2e65c71b689e396.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN56-P4
+      x-amz-cf-id: pR_iPW3ZE8I893d0NZS2uOgcsKkZ9GtDHEM_lvqPj8sIalAXU8a2Ug==
+    body:
+      string: |-
+        {
+          "@context" : "https://bibsysdev.github.io/src/project-search-context.json",
+          "id" : "https://api.nva.unit.no/cristin/project?page=1&results=5&title=zzzqqqnotathing",
+          "size" : 0,
+          "searchString" : "page=1&results=5&title=zzzqqqnotathing",
+          "processingTime" : 49,
+          "firstRecord" : 0,
+          "nextResults" : null,
+          "previousResults" : null,
+          "hits" : [ ]
+        }
+  recorded_at: 2026-12-09 19:47:44
+recorded_with: VCR-vcr/2.1.0

@@ -1,0 +1,137 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.nva.unit.no/publication-channels-v2/serial-publication?query=Nature&year=2025
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '6521'
+      date: Wed, 09 Dec 2026 19:07:21 GMT
+      x-amzn-trace-id: Root=1-6b19a6e9-6098afc2255ea6565cc54cdf
+      x-amzn-requestid: 1bca2546-2aa2-4dad-b90b-c355dbf5ef84
+      access-control-allow-origin: https://nva.sikt.no
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: IIcEiHe5joEEH5g=
+      vary: Origin, Accept
+      cache-control: max-age=300
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 a715c2ffe2054daa198dd54f02e95532.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN56-P4
+      x-amz-cf-id: _V6q70xisjJc73dZYI-r1m_PPsln1TWpb5TjAMaCf46YZiYrvlWreg==
+    body:
+      string: |-
+        {
+          "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication?year=2025&query=Nature&offset=0&size=10",
+          "totalHits" : 149,
+          "nextResults" : "https://api.nva.unit.no/publication-channels-v2/serial-publication?year=2025&query=Nature&offset=10&size=10",
+          "previousResults" : null,
+          "hits" : [ {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/C3C22B36-26AC-4503-A7AD-719380D0E3E2/2025",
+            "identifier" : "C3C22B36-26AC-4503-A7AD-719380D0E3E2",
+            "name" : "Annales des Sciences Naturelles-Zoologie et Biologie Animale",
+            "onlineIssn" : "1879-1840",
+            "printIssn" : "0003-4339",
+            "scientificValue" : "LevelOne",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/tidsskrift?pid=C3C22B36-26AC-4503-A7AD-719380D0E3E2",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          }, {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/8CEB4287-2A31-4351-B2E0-469DFF88B5BD/2025",
+            "identifier" : "8CEB4287-2A31-4351-B2E0-469DFF88B5BD",
+            "name" : "Antennae: The Journal of Nature in Visual Culture",
+            "onlineIssn" : "1756-9575",
+            "scientificValue" : "LevelZero",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/tidsskrift?pid=8CEB4287-2A31-4351-B2E0-469DFF88B5BD",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          }, {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/0B1DB50C-261D-40E3-A9AE-D1A9CB0130C1/2025",
+            "identifier" : "0B1DB50C-261D-40E3-A9AE-D1A9CB0130C1",
+            "name" : "Archiv für Naturschutz und Landschaftsforschung",
+            "onlineIssn" : "1477-2825",
+            "printIssn" : "0003-9306",
+            "scientificValue" : "LevelZero",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/tidsskrift?pid=0B1DB50C-261D-40E3-A9AE-D1A9CB0130C1",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          }, {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/518F6802-FB39-48DB-8220-839BC0F48D31/2025",
+            "identifier" : "518F6802-FB39-48DB-8220-839BC0F48D31",
+            "name" : "Archives - Institut grand-ducal de Luxembourg. Section des sciences naturelles, physiques et mathématiques",
+            "printIssn" : "0373-4897",
+            "scientificValue" : "Unassigned",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/nvakanal?pid=518F6802-FB39-48DB-8220-839BC0F48D31",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          }, {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/7AB7075B-B90C-4B5F-A4E0-B8B4578F83A8/2025",
+            "identifier" : "7AB7075B-B90C-4B5F-A4E0-B8B4578F83A8",
+            "name" : "Asian Perceptions of Nature: A Critical Approach",
+            "scientificValue" : "Unassigned",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/nvakanal?pid=7AB7075B-B90C-4B5F-A4E0-B8B4578F83A8",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          }, {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/4428D16E-99DD-4296-87D4-8287BB8DBA7A/2025",
+            "identifier" : "4428D16E-99DD-4296-87D4-8287BB8DBA7A",
+            "name" : "Beliefs and Values: Understanding the Global Implications of Human Nature",
+            "onlineIssn" : "1942-0625",
+            "printIssn" : "1942-0617",
+            "scientificValue" : "LevelZero",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/tidsskrift?pid=4428D16E-99DD-4296-87D4-8287BB8DBA7A",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          }, {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/76D0B529-1BC6-49FB-ACC4-134DB0BA701E/2025",
+            "identifier" : "76D0B529-1BC6-49FB-ACC4-134DB0BA701E",
+            "name" : "Biodiversity, biogeography and nature conserbation in Wallacea and New Guinea",
+            "printIssn" : "2255-9728",
+            "scientificValue" : "LevelZero",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/tidsskrift?pid=76D0B529-1BC6-49FB-ACC4-134DB0BA701E",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          }, {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/17E4BC72-941F-467D-9D5E-9444E292EE3E/2025",
+            "identifier" : "17E4BC72-941F-467D-9D5E-9444E292EE3E",
+            "name" : "Bulletin (Muséum national d'histoire naturelle), Adansonia",
+            "printIssn" : "0240-8937",
+            "scientificValue" : "Unassigned",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/tidsskrift?pid=17E4BC72-941F-467D-9D5E-9444E292EE3E",
+            "discontinued" : "1996",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          }, {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/800CB9BE-CE0C-4AE4-9D23-78D53BEB501F/2025",
+            "identifier" : "800CB9BE-CE0C-4AE4-9D23-78D53BEB501F",
+            "name" : "Bulletin de la société des Sciences Naturelles de l'Ouest de la France",
+            "scientificValue" : "Unassigned",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/nvakanal?pid=800CB9BE-CE0C-4AE4-9D23-78D53BEB501F",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          }, {
+            "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication/1D3A7363-5819-4F4F-A7CB-230FE549EDA4/2025",
+            "identifier" : "1D3A7363-5819-4F4F-A7CB-230FE549EDA4",
+            "name" : "Bulletin de l'Institut royal des Sciences Naturelles de Belgique, Biologie",
+            "printIssn" : "0374-6429",
+            "scientificValue" : "Unassigned",
+            "sameAs" : "https://kanalregister.hkdir.no/publiseringskanaler/info/nvakanal?pid=1D3A7363-5819-4F4F-A7CB-230FE549EDA4",
+            "type" : "Journal",
+            "year" : "2025",
+            "@context" : "https://bibsysdev.github.io/src/publication-channel/channel-context.json"
+          } ],
+          "aggregations" : { },
+          "@context" : "https://bibsysdev.github.io/src/search/paginated-search-result.json"
+        }
+  recorded_at: 2026-12-09 19:07:21
+recorded_with: VCR-vcr/2.1.0
