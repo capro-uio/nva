@@ -6,13 +6,14 @@
 \alias{nva-package}
 \title{nva: Interface to the Norwegian National Research Archive API}
 \description{
-\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
 Provides an 'R' interface to the Nasjonalt Vitenarkiv ('NVA') Application Programming Interface (API) maintained by 'Sikt' (Norwegian Agency for Shared Services in Education and Research). Supports searching and retrieving publications, persons, organizations and publication channels from the Norwegian national research archive. Searching and retrieving records needs no credentials; creating publications, uploading files and the institution-scoped endpoints need API credentials obtained from 'Sikt'. Results are returned as data frames, and any endpoint the package does not wrap can be reached directly with the pre-configured request object.
 }
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://capro.dev/nva/}
   \item \url{https://github.com/capro-uio/nva}
   \item Report bugs at \url{https://github.com/capro-uio/nva/issues}
 }

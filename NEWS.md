@@ -35,6 +35,10 @@
   `ETag` comes from. Every exported function is covered by a vignette.
 * `vignette("nva-custom-queries")` shows combining the package's functions with
   httr2 directly, and its examples are recorded rather than static.
+* Cross-references written as `vignette("name")` now resolve to relative links
+  on the package website, and remain runnable code in R's help. This needed the
+  pkgdown site URL declared in DESCRIPTION, which also settles the site's
+  canonical address as <https://capro.dev/nva/>.
 * Added an "Exploring the archive" article to the package website, showing
   publication trends, server-side facets and a co-authorship network. It is a
   pkgdown article rather than a vignette, so the plotting packages it uses are

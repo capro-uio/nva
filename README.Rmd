@@ -50,7 +50,7 @@ install. Results come back as data frames:
 
 ```{r}
 #| label: example
-#| eval: false
+#| eval: true
 library(nva)
 
 nva_search(query = "neuroscience", results = 5)
@@ -68,6 +68,12 @@ Any endpoint this package does not wrap is still reachable: `nva_req()` returns
 a pre-configured [httr2](https://httr2.r-lib.org/) request with the base URL,
 authentication and error handling already wired up.
 See `vignette("nva-custom-queries")`.
+
+## What the data looks like
+
+The [package website](https://capro.dev/nva/) has an *Exploring the archive*
+article working through publication trends, the API's server-side facets, and
+a co-authorship network built from the records a search returns.
 
 ## Diagnostics
 

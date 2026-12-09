@@ -211,7 +211,8 @@ g <- graph_from_data_frame(edges, directed = FALSE)
 
 # keep the largest connected component, so the plot shows a network
 # rather than a scatter of isolated pairs
-g <- induced_subgraph(g, components(g)$membership == which.max(components(g)$csize))
+comp <- components(g)
+g <- induced_subgraph(g, comp$membership == which.max(comp$csize))
 
 set.seed(42)
 layout <- as.data.frame(layout_with_fr(g))
