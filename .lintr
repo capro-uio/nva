@@ -8,5 +8,12 @@ exclusions: list(
     "R/nva-sitrep.R" = list(object_usage_linter = Inf),
     "R/nva-persons.R" = list(object_usage_linter = Inf),
     "R/nva-organizations.R" = list(object_usage_linter = Inf),
-    "R/nva-publications.R" = list(object_usage_linter = Inf)
+    "R/nva-publications.R" = list(object_usage_linter = Inf),
+    # The showcase article uses ggplot2, dplyr and igraph, which are installed
+    # only by the pkgdown workflow. Without them codetools cannot resolve their
+    # symbols, so every call is reported as an undefined global. Style linters
+    # such as line_length_linter still apply to this file.
+    "vignettes/articles/exploring-the-archive.Rmd" = list(
+      object_usage_linter = Inf
+    )
   )
