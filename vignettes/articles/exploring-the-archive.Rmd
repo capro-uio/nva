@@ -74,41 +74,28 @@ ggplot(per_year, aes(year, n)) +
 ## What kind of output is it?
 
 The API will summarise a result set for you rather than making you download
-and tally it. Pass `aggregation = "all"` and the response carries facet
-counts alongside the hits.
-
-`nva_search()` returns a data frame of hits, so to reach the facets go through
-`nva_req()` — the same request builder the package uses internally.
+and tally it. Pass `aggregation = "all"` and the search carries facet counts
+for the whole result set, which `nva_facets()` returns as a data frame. One
+result is enough: the counts cover every match, not just the rows returned.
 
 ```{r}
 #| label: facets
-library(httr2)
+hits <- nva_search(query = topic, results = 1, aggregation = "all")
 
-facets <- nva_req() |>
-  req_url_path_append("search", "resources") |>
-  req_url_query(query = topic, results = 1, aggregation = "all") |>
-  req_perform() |>
-  resp_body_json() |>
-  _$aggregations
-
-names(facets)
+unique(nva_facets(hits)$facet)
 ```
 
-Each facet is a list of buckets with a label and a count, which flattens into
-a data frame:
+Each facet is a set of values with a label and a count. The figures below
+take the most frequent few:
 
 ```{r}
 #| label: facet-helper
-facet_df <- function(buckets, n = 10) {
-  data.frame(
-    label = vapply(buckets, function(b) b$labels$en %||% b$key, character(1)),
-    n = vapply(buckets, function(b) as.integer(b$count), integer(1))
-  ) |>
-    arrange(desc(n)) |>
-    head(n)
+top_values <- function(facet, k = 10) {
+  nva_facets(hits, facet) |>
+    slice_max(n, n = k, with_ties = FALSE)
 }
 
-facet_df(facets$type) |>
+top_values("type") |>
   ggplot(aes(n, reorder(label, n))) +
   geom_col(fill = accent) +
   labs(
@@ -130,7 +117,7 @@ they belong to. Two facets, no extra requests.
 ```{r}
 #| label: people
 #| fig.height: 4
-facet_df(facets$contributor, 12) |>
+top_values("contributor", 12) |>
   ggplot(aes(n, reorder(label, n))) +
   geom_col(fill = accent) +
   labs(
@@ -143,7 +130,7 @@ facet_df(facets$contributor, 12) |>
 ```{r}
 #| label: institutions
 #| fig.height: 4
-facet_df(facets$topLevelOrganization, 10) |>
+top_values("topLevelOrganization") |>
   ggplot(aes(n, reorder(label, n))) +
   geom_col(fill = accent) +
   labs(
@@ -170,12 +157,7 @@ articles <- nva_search(
   results = 60
 )
 
-records <- lapply(articles$identifier, function(id) {
-  nva_req() |>
-    req_url_path_append("publication", id) |>
-    req_perform() |>
-    resp_body_json()
-})
+records <- lapply(articles$identifier, nva_publication)
 
 authors <- lapply(records, function(rec) {
   people <- vapply(
@@ -262,13 +244,12 @@ papers. The labelled nodes are the eight with the most co-authors.
 
 ## Where the money comes from
 
-Funding is a facet too, so this is one more request on the response you
-already have.
+Funding is a facet too, so it comes from the search you already ran.
 
 ```{r}
 #| label: funding
 #| fig.height: 4
-facet_df(facets$fundingSource, 8) |>
+top_values("fundingSource", 8) |>
   ggplot(aes(n, reorder(label, n))) +
   geom_col(fill = accent) +
   labs(
@@ -290,5 +271,6 @@ or filter by `journal`, `funding_source` or `instance_type`. The search
 endpoint takes about 145 parameters; pass one it does not know and it replies
 with the full list of the ones it does.
 
-`vignette("nva-custom-queries")` covers the request builder used here in more
-detail, including pagination and reaching endpoints the package does not wrap.
+`vignette("nva-custom-queries")` covers the request builder behind these
+functions, including pagination and reaching endpoints the package does not
+wrap.

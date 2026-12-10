@@ -144,6 +144,5 @@ projects_to_df <- function(hits) {
     ),
     stringsAsFactors = FALSE
   )
-  class(ret) <- c("tbl_df", "tbl", "data.frame")
   ret
 }

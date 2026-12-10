@@ -23,9 +23,15 @@
 * OAuth 2.0 client credentials authentication via `NVA_CLIENT_ID` / `NVA_CLIENT_SECRET`.
 * `nva_auth_file()` now also sets `NVA_TOKEN_URL` from the credentials file, so
   the token endpoint comes from SIKT rather than a hardcoded copy.
+* Added `nva_facets()`, which reads the facet counts (by type, contributor,
+  institution, funding source and more) that a search made with
+  `aggregation = "all"` carries. `nva_search()` previously discarded them, so
+  reaching them meant rebuilding the request with `nva_req()`.
 * Search results print as tibbles when tibble is loaded and as plain data
   frames otherwise. The decision is made in `print()` rather than by claiming
   tibble's classes, so `[` and `$` behave the same way in every session.
+  `nva_search_export()` now follows this too; it previously claimed tibble's
+  classes regardless.
 * Identifiers are percent-encoded into request paths, so an identifier
   containing `#`, `?` or a space no longer silently changes the URL.
 * `NVA_API_ENV` is validated, and an error is raised when the token endpoint

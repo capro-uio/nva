@@ -39,7 +39,8 @@ nva_search(
 \item{...}{Additional query parameters passed directly to the API
 (e.g., \code{funding}, \code{isbn}, \code{issn}, \code{journal}, \code{publisher},
 \code{series}, \code{project_code}, \code{published_since}, \code{published_before},
-\code{sort}, \code{sortOrder}, \code{aggregation}).}
+\code{sort}, \code{sortOrder}). Pass \code{aggregation = "all"} to have the result
+carry facet counts, and read them with \code{\link[=nva_facets]{nva_facets()}}.}
 }
 \value{
 An \code{nva_search_result} data frame with columns \code{identifier}
