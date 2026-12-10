@@ -9,3 +9,7 @@ docs/
 *.DS_Store
 /doc/
 /Meta/
+tmp_credentials/
+
+/.quarto/
+**/*.quarto_ipynb

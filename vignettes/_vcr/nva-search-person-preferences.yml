@@ -1,0 +1,29 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.nva.unit.no/person-preferences/https%3A%2F%2Fapi.nva.unit.no%2Fcristin%2Fperson%2F1234
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '96'
+      date: Mon, 07 Dec 2026 16:04:00 GMT
+      x-amzn-trace-id: Root=1-6b16d8f0-2ada896567af005e3e688536;Parent=0a23a622c3bcd56f;Sampled=0;Lineage=1:f3aeaddf:0
+      x-amzn-requestid: 728b0d0a-acaa-4e2a-bae0-f8998fa5ac5e
+      access-control-allow-origin: https://nva.sikt.no
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: IBbVpGH_joEEATQ=
+      vary: Origin, Accept
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 19642a3fda633fb7f3bf3800851ca57c.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN56-P4
+      x-amz-cf-id: oPU0ZB_u-v5bYITvM9AKBjikk1Dktr6Pj39FM8DC3pSUvqJZtq1gaQ==
+    body:
+      string: |-
+        {
+          "personId" : "https://api.nva.unit.no/cristin/person/1234",
+          "promotedPublications" : [ ]
+        }
+  recorded_at: 2026-12-07 16:04:00
+recorded_with: VCR-vcr/2.1.0

@@ -1,0 +1,35 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.nva.unit.no/publication-channels-v2/serial-publication?query=zzzqqqnotathing&year=2025
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '327'
+      date: Wed, 09 Dec 2026 19:09:33 GMT
+      x-amzn-trace-id: Root=1-6b19a76d-6c8bb992407823097612cf09
+      x-amzn-requestid: 3d74536d-4d6f-42e7-ba6c-51d57f17b8d0
+      access-control-allow-origin: https://nva.sikt.no
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: IIcZKF4EjoEEvpg=
+      vary: Origin, Accept
+      cache-control: max-age=300
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 49e77a7cccd137cc039a0a7d3ceb5432.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN56-P4
+      x-amz-cf-id: lYVUfV7RrtM1zPKkt2UcyAhuyqhtTcvtJe37ghm6f0i4OzXDt7u7cQ==
+    body:
+      string: |-
+        {
+          "id" : "https://api.nva.unit.no/publication-channels-v2/serial-publication?year=2025&query=zzzqqqnotathing&offset=0&size=10",
+          "totalHits" : 0,
+          "nextResults" : null,
+          "previousResults" : null,
+          "hits" : [ ],
+          "aggregations" : { },
+          "@context" : "https://bibsysdev.github.io/src/search/paginated-search-result.json"
+        }
+  recorded_at: 2026-12-09 19:09:33
+recorded_with: VCR-vcr/2.1.0

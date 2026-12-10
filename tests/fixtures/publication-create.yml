@@ -1,0 +1,24 @@
+http_interactions:
+- request:
+    method: POST
+    uri: https://api.test.nva.aws.unit.no/publication
+    body:
+      string: '{"entityDescription":{"mainTitle":"Test publication"}}'
+  response:
+    status: 401
+    headers:
+      content-type: application/json
+      content-length: '27'
+      date: Mon, 07 Dec 2026 12:03:28 GMT
+      x-amz-apigw-id: IA4GuHq3joEEQ8A=
+      x-amzn-requestid: cebdf77b-894a-4590-98f0-b494462ce944
+      x-amzn-errortype: UnauthorizedException
+      x-cache: Error from cloudfront
+      via: 1.1 1016c4ec68508b07b5535ff8dc3bdcc4.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN52-P1
+      x-amz-cf-id: zGXlS_Bw85D-ltzNHYTOxrJ8PR_pE00s1YAlFvdkMtM4HwRC0TbZFA==
+    body:
+      string: |
+        {"message":"Unauthorized"}
+  recorded_at: 2026-12-07 12:03:28
+recorded_with: VCR-vcr/2.1.0

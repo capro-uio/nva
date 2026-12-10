@@ -4,15 +4,26 @@
 \alias{nva_organization}
 \title{Get an organization by Cristin identifier}
 \usage{
-nva_organization(id)
+nva_organization(id, version = NULL)
 }
 \arguments{
 \item{id}{Character. The Cristin organization identifier
 (e.g., \code{"185.90.0.0"} for University of Oslo).}
+
+\item{version}{Character. API version string for the Accept header
+(e.g., \code{"2023-05-26"}). If \code{NULL} (default), uses the default
+API version.}
 }
 \value{
-A list with the organization data.
+An \code{nva_organization} object (S3-classed list).
 }
 \description{
 Retrieves a single organization record from NVA.
+}
+\examples{
+\dontshow{if (requireNamespace("vcr", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\dontshow{vcr::insert_example_cassette("nva-organization", package = "nva")}
+nva_organization("185.90.0.0")
+\dontshow{vcr::eject_cassette()}
+\dontshow{\}) # examplesIf}
 }

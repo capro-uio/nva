@@ -4,16 +4,28 @@
 \alias{nva_persons}
 \title{Search for persons}
 \usage{
-nva_persons(name = NULL, organization = NULL)
+nva_persons(name = NULL, organization = NULL, ...)
 }
 \arguments{
 \item{name}{Character. Surname to search for.}
 
 \item{organization}{Character. Organization identifier.}
+
+\item{...}{Additional query parameters (e.g., \code{page}, \code{results}).}
 }
 \value{
-A list with the search results.
+An \code{nva_search_result} data frame with columns \code{cristin_id},
+\code{first_name}, \code{last_name}, and \code{verified}.
+The total number of matches and the URL of the next page are
+attached as the \code{total_hits} and \code{next_results} attributes.
 }
 \description{
 Search for persons by name or organization.
+}
+\examples{
+\dontshow{if (requireNamespace("vcr", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\dontshow{vcr::insert_example_cassette("nva-persons", package = "nva")}
+nva_persons(name = "Mowinckel")
+\dontshow{vcr::eject_cassette()}
+\dontshow{\}) # examplesIf}
 }

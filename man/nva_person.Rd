@@ -10,8 +10,15 @@ nva_person(id)
 \item{id}{Character. The Cristin person identifier.}
 }
 \value{
-A list with the person data.
+An \code{nva_person} object (S3-classed list).
 }
 \description{
 Retrieves a single person record from NVA.
+}
+\examples{
+\dontshow{if (requireNamespace("vcr", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\dontshow{vcr::insert_example_cassette("nva-person", package = "nva")}
+nva_person("1234")
+\dontshow{vcr::eject_cassette()}
+\dontshow{\}) # examplesIf}
 }

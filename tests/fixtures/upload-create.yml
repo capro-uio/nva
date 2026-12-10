@@ -1,0 +1,24 @@
+http_interactions:
+- request:
+    method: POST
+    uri: https://api.test.nva.aws.unit.no/publication/pub-123/file-upload/create
+    body:
+      string: '{"filename":"test.pdf","size":1024,"mimeType":"application/pdf"}'
+  response:
+    status: 401
+    headers:
+      content-type: application/json
+      content-length: '27'
+      date: Mon, 07 Dec 2026 12:03:36 GMT
+      x-amz-apigw-id: IA4H2H2tDoEElwQ=
+      x-amzn-requestid: 344f8eeb-c683-4f2f-a1a1-1597845f3139
+      x-amzn-errortype: UnauthorizedException
+      x-cache: Error from cloudfront
+      via: 1.1 1016c4ec68508b07b5535ff8dc3bdcc4.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN52-P1
+      x-amz-cf-id: uffk-vTjpuHszYrzk5cQlZ364dyIjjAJ9nj47OHIp5IzF-dKATygCQ==
+    body:
+      string: |
+        {"message":"Unauthorized"}
+  recorded_at: 2026-12-07 12:03:36
+recorded_with: VCR-vcr/2.1.0

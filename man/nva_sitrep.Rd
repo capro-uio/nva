@@ -7,9 +7,14 @@
 nva_sitrep()
 }
 \value{
-Called for its side effects (prints diagnostic info).
+None, called for its side effects (prints diagnostic info).
 }
 \description{
 Checks package configuration and API connectivity.
 Useful for diagnosing setup issues.
+}
+\examples{
+\dontrun{
+nva_sitrep()
+}
 }

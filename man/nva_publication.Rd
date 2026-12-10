@@ -10,8 +10,15 @@ nva_publication(id)
 \item{id}{Character. The publication identifier.}
 }
 \value{
-A list with the publication data.
+An \code{nva_publication} object (S3-classed list).
 }
 \description{
 Retrieves a single publication from NVA by its identifier.
+}
+\examples{
+\dontshow{if (requireNamespace("vcr", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+\dontshow{vcr::insert_example_cassette("nva-publication", package = "nva")}
+nva_publication("0198cc4a1cb3-62cd9b58-5e5f-48ca-87a7-aad47164250e")
+\dontshow{vcr::eject_cassette()}
+\dontshow{\}) # examplesIf}
 }

@@ -1,0 +1,93 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.test.nva.aws.unit.no/search/resources?results=1
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '10197'
+      date: Wed, 08 Apr 2026 14:55:29 GMT
+      x-amzn-trace-id: Root=1-69d66c61-0927d7022830d5d44e042365;Parent=14e07b1f1252bfed;Sampled=0;Lineage=1:650bd699:0
+      x-amzn-requestid: 9b39f2af-9bb7-433b-b9d2-d54767793a0f
+      access-control-allow-origin: https://test.nva.sikt.no
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: bgXfOE1hjoEETTw=
+      vary: Accept
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 a0228782537cf4c86245da194c3750e4.cloudfront.net (CloudFront)
+      x-amz-cf-pop: OSL50-P3
+      x-amz-cf-id: kQn01ZbVHksTOWG4qm5iBYr4Xv9FbmyuAgKmCMRxUaZ2SrBqveTh-A==
+    body:
+      string: '{"id":"https://api.test.nva.aws.unit.no/search/resources?aggregation=none&size=1&sort=relevance%2Cidentifier&from=0","totalHits":2292947,"hits":[{"identifier":"019d6bf55078-1d7f4018-1232-456e-aa1a-ba8147645a72","contributorOrganizations":["https://api.test.nva.aws.unit.no/cristin/organization/222.56.1.0","https://api.test.nva.aws.unit.no/cristin/organization/222.0.0.0","https://api.test.nva.aws.unit.no/cristin/organization/222.56.0.0"],"modelVersion":"0.23.3","resourceOwner":{"owner":"thesis-integration@222.0.0.0","ownerAffiliation":"https://api.test.nva.aws.unit.no/cristin/organization/222.0.0.0"},"type":"Publication","@context":"https://api.test.nva.aws.unit.no/publication/context","indexDocumentCreatedAt":"2026-04-08T07:19:26.791374437Z","curatingInstitutions":["https://api.test.nva.aws.unit.no/cristin/organization/222.0.0.0"],"entityDescription":{"reference":{"type":"Reference","publicationInstance":{"type":"DegreeMaster","submittedDate":{"month":"04","year":"2024","type":"PublicationDate","day":"08"}},"publicationContext":{"course":{"code":"MJ-OPP5211","type":"UnconfirmedCourse"},"publisher":{"valid":"true","identifier":"91CE8D38-5C23-4A97-A429-EDECBD8586B5","year":"2024","name":"Universitetet
+        i Sørøst-Norge/Universitetet i Søraust-Noreg","id":"https://api.test.nva.aws.unit.no/publication-channels-v2/publisher/91CE8D38-5C23-4A97-A429-EDECBD8586B5/2024","type":"Publisher","scientificValue":"Unassigned","sameAs":"https://kanalregister.hkdir.no/publiseringskanaler/info/nvakanal?pid=91CE8D38-5C23-4A97-A429-EDECBD8586B5"},"type":"Degree"}},"contributorsCount":2,"mainTitle":"Jordmødres
+        erfaringer med livmorhalsprøver på helsestasjoner i Norge","alternativeAbstracts":{"en":"\nAbstract\n\nTitle:
+        Midwives` experiences with cervical screenings at health centers in Norway\n\nBackground:
+        Annually, approximately 300 women in Norway are diagnosed with cervical cancer.
+        By adhering to the recommendations of the Cervical Cancer Screening Program,
+        the disease can be detected in its early stages and treated. From August 2023,
+        all universities and university colleges offering midwifery education must
+        adhere to the new national guidelines defining a midwife`s final competency,
+        including cervical screening.\n\nAim: The aim of the study is to explore midwives''
+        experiences with cervical screenings at the health center, including facilitators
+        and barriers to this practice.\n\nMethod: The study has a qualitative design,
+        based on ten individual interviews with midwives experienced in cervical screening.
+        The transcribed interviews were analyzed using systematic text condensation
+        in four steps.\n\nFindings: The analysis of the interviews resulted in three
+        categories. The first category explores what women themselves have told the
+        midwives about facilitators for choosing to undergo cervical screening at
+        the health center. The second category focuses on organizational challenges
+        that midwives have encountered in providing cervical screenings at the health
+        center. The final category revolves around what midwives believe is necessary
+        for more midwives to offer cervical screenings at the health center, besides
+        addressing the organizational challenges they have experienced themselves.\n\nConclusion:
+        The midwives` experienced that their availability and flexibility at the health
+        center encourage women to choose them for cervical screenings, particularly
+        minority women and those they have cared for during pregnancy. However, organizational
+        barriers and collaboration challenges limit the midwives'' opportunities and
+        may delay treatment. The midwives in this study believe that to fully utilize
+        midwives` competence in cervical screening, increased resources, greater recognition,
+        competence enhancement, and incorporation of cervical screenings in guidelines
+        are needed.\n\nKeywords: Midwife, cervical cancer screening program, CCS,
+        cervical screening, pap smear, experience, primary health care, health center\n","eng":"Midwives`
+        experiences with cervical screenings at health centers in Norway"},"language":"http://lexvo.org/id/iso639-3/nob","abstract":"\nSammendrag\n\nTittel:
+        Jordmødres erfaringer med livmorhalsprøver på helsestasjoner i Norge\n\nBakgrunn:
+        Årlig får rundt 300 kvinner i Norge påvist livmorhalskreft. Ved å følge Livmorhalsprogrammets
+        anbefalinger kan sykdommen oppdages i en tidlig fase og behandles. Fra august
+        2023 skal alle universiteter og høgskoler som tilbyr jordmorutdanning følge
+        de nye nasjonale retningslinjene som definerer en jordmors sluttkompetanse,
+        herunder livmorhalsprøvetaking.\n\nHensikt: Hensikten med studien er å utforske
+        jordmødres erfaringer med livmorhalsprøver på helsestasjoner i Norge, inkludert
+        fasilitatorer og barrierer for denne praksisen.\n\nMetode: Studien har et
+        kvalitativt design, basert på ti individuelle intervjuer av jordmødre med
+        erfaring med livmorhalsprøvetaking. De transkriberte intervjuene ble analysert
+        med systematisk tekstkondensering i fire trinn.\n\nResultater: Analysen av
+        intervjuene resulterte i tre kategorier. Den første kategorien handler om
+        fasilitatorer for at kvinner velger å ta livmorhalsprøve hos jordmor, slik
+        jordmødrene har fått det fortalt eller oppfattet det. Den andre kategorien
+        handler om organisatoriske utfordringer jordmødrene har erfart ved å tilby
+        kvinner livmorhalsprøver på helsestasjonen. Den siste kategorien handler om
+        hva jordmødrene tror må til for at flere jordmødre skal tilby livmorhalsprøver
+        på helsestasjonen, foruten å løse de organisatoriske utfordringene de selv
+        har erfart. \n\nKonklusjon: Jordmødrene erfarer at deres tilgjengelighet og
+        fleksibilitet på helsestasjonen gjør at kvinner velger å ta livmorhalsprøver
+        hos dem, spesielt minoritetskvinner og kvinner de har fulgt opp i svangerskapsomsorgen.
+        Organisatoriske barrierer og samarbeidsutfordringer begrenser imidlertid jordmødrenes
+        muligheter og kan forsinke behandling. Jordmødrene i studien mener at for
+        å utnytte jordmødres kompetanse i livmorhalsprøvetaking, trengs det økte ressurser,
+        mer anerkjennelse, kompetanseheving og innlemming av livmorhalsprøvetaking
+        i retningslinjer.\n\nNøkkelord: Jordmor, Livmorhalsprogrammet, livmorhalsprøve,
+        celleprøve, erfaringer, kommunehelsetjeneste, helsestasjon\n","contributors":[{"sequence":"1","role":{"type":"Supervisor"},"identity":{"nameType":"Organizational","name":"Vedeler,
+        Carina S.","type":"Identity"},"correspondingAuthor":"false","type":"Contributor"},{"sequence":"2","role":{"type":"Creator"},"identity":{"nameType":"Organizational","name":"Brændeland,
+        Lise Marie","type":"Identity"},"correspondingAuthor":"false","affiliations":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/222.56.0.0"}],"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/222.0.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/222.56.1.0","type":"Organization","labels":{"nb":"Institutt
+        for sykepleie- og helsevitenskap","en":"Department of Nursing and Health Sciences"}}],"type":"Contributor"}],"contributorsPreview":[{"sequence":"1","role":{"type":"Supervisor"},"identity":{"nameType":"Organizational","name":"Vedeler,
+        Carina S.","type":"Identity"},"correspondingAuthor":"false","type":"Contributor"},{"sequence":"2","role":{"type":"Creator"},"identity":{"nameType":"Organizational","name":"Brændeland,
+        Lise Marie","type":"Identity"},"correspondingAuthor":"false","affiliations":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/222.56.0.0"}],"institutionId":"https://api.test.nva.aws.unit.no/cristin/organization/222.0.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/222.56.1.0","type":"Organization","labels":{"nb":"Institutt
+        for sykepleie- og helsevitenskap","en":"Department of Nursing and Health Sciences"}}],"type":"Contributor"}],"type":"EntityDescription","publicationDate":{"month":"04","year":"2024","type":"PublicationDate","day":"08"}},"createdDate":"2026-04-08T07:18:52.280166903Z","publicationContextUris":["https://api.test.nva.aws.unit.no/publication-channels-v2/publisher/91CE8D38-5C23-4A97-A429-EDECBD8586B5/2024"],"childPublications":[],"modifiedDate":"2026-04-08T07:18:52.280166903Z","additionalIdentifiers":[{"sourceName":"inspera","type":"AdditionalIdentifier","value":"no.usn:wiseflow:7092678:58701716"},{"sourceName":"nva@null","type":"CristinIdentifier","value":"10208259"}],"publisher":{"id":"https://api.test.nva.aws.unit.no/customer/b3d72c51-c4f2-4aa1-a15a-e9cc9b1f5e1e","type":"Organization"},"filesStatus":"noFiles","id":"https://api.test.nva.aws.unit.no/publication/019d6bf55078-1d7f4018-1232-456e-aa1a-ba8147645a72","pendingOpenFileCount":"0","publishedDate":"2026-04-08T07:18:52.280166903Z","scientificIndex":{},"topLevelOrganizations":[{"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/222.0.0.0"}],"hasPart":[{"partOf":[{"id":"https://api.test.nva.aws.unit.no/cristin/organization/222.56.0.0"}],"affiliationInstitutionId":"https://api.test.nva.aws.unit.no/cristin/organization/222.0.0.0","countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/222.56.1.0","type":"Organization","labels":{"nb":"Institutt
+        for sykepleie- og helsevitenskap","en":"Department of Nursing and Health Sciences"}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/222.56.0.0","type":"Organization","labels":{"nb":"Fakultet
+        for helse- og sosialvitenskap","en":"Faculty of Health and Social Sciences"}}],"countryCode":"NO","id":"https://api.test.nva.aws.unit.no/cristin/organization/222.0.0.0","type":"Organization","labels":{"nn":"Universitetet
+        i Søraust-Noreg","nb":"Universitetet i Sørøst-Norge","en":"University of South-Eastern
+        Norway"}}],"status":"PUBLISHED"}],"nextResults":"https://api.test.nva.aws.unit.no/search/resources?aggregation=none&size=1&sort=relevance%2Cidentifier&from=1","nextSearchAfterResults":"https://api.test.nva.aws.unit.no/search/resources?aggregation=none&size=1&sort=relevance%2Cidentifier&search_after=1.0%2C019d6bf55078-1d7f4018-1232-456e-aa1a-ba8147645a72","@context":"https://bibsysdev.github.io/src/search/paginated-search-result.json"}'
+  recorded_at: 2026-04-08 14:55:29
+recorded_with: VCR-vcr/2.1.0

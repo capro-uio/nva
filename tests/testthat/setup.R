@@ -2,15 +2,6 @@ library(vcr)
 
 vcr_dir <- vcr::vcr_test_path("fixtures")
 
-if (!nva_has_auth()) {
-  if (dir.exists(vcr_dir)) {
-    withr::local_envvar(
-      NVA_CLIENT_ID = "mock-client-id",
-      NVA_CLIENT_SECRET = "mock-client-secret"
-    )
-  }
-}
-
 invisible(
   vcr::vcr_configure(
     dir = vcr_dir,
@@ -21,3 +12,8 @@ invisible(
     )
   )
 )
+
+
+org_url <- function(id) {
+  paste0("https://api.nva.unit.no/cristin/organization/", id)
+}

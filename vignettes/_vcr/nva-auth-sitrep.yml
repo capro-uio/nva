@@ -1,0 +1,89 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.nva.unit.no/search/resources?results=1
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '10056'
+      date: Wed, 08 Apr 2026 18:58:21 GMT
+      x-amzn-trace-id: Root=1-69d6a54c-3cb36ee566b5c2621ddcee8d;Parent=318c9e6f3646b977;Sampled=0;Lineage=1:a618ab24:0
+      x-amzn-requestid: 14d560e3-51b0-4a8c-89f0-ce4cf33a2528
+      access-control-allow-origin: https://nva.sikt.no
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: bg7EEHuvDoEEkOA=
+      vary: Accept
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 1052525f0d15ecb6749de58fe7a481c8.cloudfront.net (CloudFront)
+      x-amz-cf-pop: OSL50-P3
+      x-amz-cf-id: wTC_G7VGNc11Udaw8O1WcuFETFdC58zR7nxkPmpHqYqBrx0w3x5RIA==
+    body:
+      string: '{"id":"https://api.nva.unit.no/search/resources?aggregation=none&size=1&sort=relevance%2Cidentifier&from=0","totalHits":2577831,"hits":[{"identifier":"e5acd692-e382-4bc0-895c-86c3bf7ffea6","contributorOrganizations":["https://api.nva.unit.no/cristin/organization/258.0.0.0","https://api.nva.unit.no/cristin/organization/14420105.0.0.0","https://api.nva.unit.no/cristin/organization/43200091.0.0.0","https://api.nva.unit.no/cristin/organization/258.1.0.0"],"modelVersion":"0.23.3","resourceOwner":{"owner":"326694@258.0.0.0","ownerAffiliation":"https://api.nva.unit.no/cristin/organization/258.0.0.0"},"type":"Publication","associatedArtifacts":[{"identifier":"2eec02b8-5c48-49c4-81a1-bb329255f428","license":{"name":"CC-NC-ND","type":"License","value":"https://creativecommons.org/licenses/by-nc-nd/4.0","labels":{"nb":"Creative
+        Commons - Navngivelse-IkkeKommersiell-IngenBearbeidelser","en":"Creative Commons
+        - Attribution-NonCommercial-NoDerivs"}},"rightsRetentionStrategy":{"configuredType":"NullRightsRetentionStrategy","type":"NullRightsRetentionStrategy"},"size":"268718","publisherVersion":"PublishedVersion","name":"EJT-1-2021-Buchholz.pdf","mimeType":"application/pdf","type":"OpenFile"}],"@context":"https://api.nva.unit.no/publication/context","indexDocumentCreatedAt":"2026-02-14T15:31:28.390445435Z","curatingInstitutions":["https://api.nva.unit.no/cristin/organization/258.0.0.0"],"entityDescription":{"reference":{"type":"Reference","publicationInstance":{"volume":"30","pages":{"end":"117","type":"Range","begin":"87"},"issue":"1","type":"AcademicArticle"},"publicationContext":{"identifier":"0DD3B6C5-0FBF-44D9-91D4-9287E6DDA00A","year":"2021","name":"European
+        Journal of Theology","id":"https://api.nva.unit.no/publication-channels-v2/serial-publication/0DD3B6C5-0FBF-44D9-91D4-9287E6DDA00A/2021","type":"Journal","onlineIssn":"2666-9730","printIssn":"0960-2720","scientificValue":"LevelOne","sameAs":"https://kanalregister.hkdir.no/publiseringskanaler/info/tidsskrift?pid=0DD3B6C5-0FBF-44D9-91D4-9287E6DDA00A"},"doi":"https://doi.org/10.5117/ejt2021.1.006.buch"},"contributorsCount":1,"metadataSource":"https://www.crossref.org/","mainTitle":"Considerations
+        about the Theological Meaning of Migration in the Book of Acts","language":"http://lexvo.org/id/iso639-3/eng","abstract":"Abstract
+        Through the migration movements at the beginning of the twenty-first century,
+        the significance of global migration has become a mainstream topic in discourses
+        of almost every Christian denomination. How migration and related phenomena
+        are approached by Christian churches and mission movements, is influenced
+        by their theological interpretations of these issues. Beyond sociological
+        and mission-strategical considerations, it is, therefore, necessary to reflect
+        on a theological perspective on migration and diaspora-life. The article argues
+        that a function of Stephen''s speech in Acts 7 is to provide the followers
+        of Christ with a new hermeneutics for their experiences of displacement and
+        life in culturally diverse societies. It elaborates the theological consequences
+        for the self-understanding of the early Christian community as a transcultural
+        community and its emerging ecclesiology in the Book of Acts. Some concluding
+        practical considerations sketch out how the theological meaning of migration
+        which is laid out in Acts relates to missiological issues in multicultural
+        contexts. Zusammenfassung Aufgrund der Migrationsbewegungen zu Beginn des
+        21. Jahrhunderts wird die Bedeutung der globalen Migration heute in so gut
+        wie allen christlichen Denominationen diskutiert. Wie christliche Kirchen
+        und Missionsbewegungen mit Migration und damit verwandten Phänomenen umgehen,
+        hängt auch von ihrer theologischen Perspektive auf diese Themen ab. Darum
+        ist es notwendig, über soziologische und missionsstrategische Überlegungen
+        hinaus auch theologische Deutungen von Migration und Diaspora-Existenz zu
+        reflektieren. Dieser Artikel vertritt die These, dass eine Funktion der Stephanusrede
+        in Apostelgeschichte 7 darin besteht, den Nachfolgern Jesu Christi eine neue
+        hermeneutische Perspektive für Erfahrungen von Vertreibung und einem Leben
+        in kulturell pluralen Kontexten zu vermitteln. Es werden die theologischen
+        Konsequenzen für das Selbstverständnis der ersten christlichen Gemeinden als
+        transkulturelle Gemeinschaften sowie für ihre heranwachsende Ekklesiologie
+        in der Apostelgeschichte herausgearbeitet. Einige abschließende Bemerkungen
+        skizzieren, wie die in der Apostelgeschichte angelegte theologische Bedeutung
+        von Migration auf aktuelle missiologische Fragestellungen in multikulturellen
+        Kontexten bezogen werden kann. Résumé Avec les mouvements migratoires du début
+        du XXIe siècle, le sens à donner à ce phénomène de migration globale est devenu
+        un thème dominant dans les débats d’à peu près toutes les dénominations. La
+        manière dont les Églises et les missions chrétiennes abordent la migration
+        et tout ce qui l’accompagne dépend de leur interprétation théologique de ces
+        réalités. Au-delà des considérations touchant à la sociologie et à la stratégie
+        missionnaire, il est donc nécessaire de réfléchir à une perspective théologique
+        de la migration et de l’exil. L’article soutient qu’une fonction du discours
+        d’Étienne en Actes 7 est de fournir aux disciples de Christ une nouvelle façon
+        de lire leur expérience de déplacement et de vie dans des sociétés aux cultures
+        diverses. Il développe les conséquences théologiques: la façon dont la communauté
+        chrétienne primitive s’est vue en tant que communauté transculturelle et dont
+        s’est dégagée son ecclésiologie dans le livre des Actes. Pour conclure, il
+        propose quelques conclusions pratiques esquissant le lien existant entre l’interprétation
+        théologique de la migration telle que décrite en Actes et les questions de
+        la mission dans des contextes multiculturels.","contributors":[{"sequence":"1","role":{"type":"Creator"},"identity":{"verificationStatus":"Verified","name":"Meiken
+        Buchholz","id":"https://api.nva.unit.no/cristin/person/1169606","type":"Identity"},"correspondingAuthor":"false","affiliations":[{"countryCode":"TW","id":"https://api.nva.unit.no/cristin/organization/43200091.0.0.0","type":"Organization","labels":{"nb":"China
+        Lutheran Seminary"}},{"countryCode":"DE","id":"https://api.nva.unit.no/cristin/organization/14420105.0.0.0","type":"Organization","labels":{"nb":"Freie
+        Theologische Hochschule Gießen","en":"Free Theological University Gießen"}},{"partOf":[{"id":"https://api.nva.unit.no/cristin/organization/258.0.0.0"}],"countryCode":"NO","id":"https://api.nva.unit.no/cristin/organization/258.1.0.0","type":"Organization","labels":{"nb":"Avdeling
+        Oslo","en":"Oslo"}}],"type":"Contributor"}],"contributorsPreview":[{"sequence":"1","role":{"type":"Creator"},"identity":{"verificationStatus":"Verified","name":"Meiken
+        Buchholz","id":"https://api.nva.unit.no/cristin/person/1169606","type":"Identity"},"correspondingAuthor":"false","affiliations":[{"countryCode":"TW","id":"https://api.nva.unit.no/cristin/organization/43200091.0.0.0","type":"Organization","labels":{"nb":"China
+        Lutheran Seminary"}},{"countryCode":"DE","id":"https://api.nva.unit.no/cristin/organization/14420105.0.0.0","type":"Organization","labels":{"nb":"Freie
+        Theologische Hochschule Gießen","en":"Free Theological University Gießen"}},{"partOf":[{"id":"https://api.nva.unit.no/cristin/organization/258.0.0.0"}],"countryCode":"NO","id":"https://api.nva.unit.no/cristin/organization/258.1.0.0","type":"Organization","labels":{"nb":"Avdeling
+        Oslo","en":"Oslo"}}],"type":"Contributor"}],"type":"EntityDescription","publicationDate":{"month":"3","year":"2021","type":"PublicationDate","day":"1"},"tags":["Religious
+        studies"]},"createdDate":"2021-04-15T11:13:14.034444Z","publicationContextUris":["https://api.nva.unit.no/publication-channels-v2/serial-publication/0DD3B6C5-0FBF-44D9-91D4-9287E6DDA00A/2021"],"childPublications":[],"modifiedDate":"2025-10-13T12:38:55.263412635Z","additionalIdentifiers":[{"sourceName":"nva@sikt","type":"HandleIdentifier","value":"https://hdl.handle.net/11250/4230729"},{"sourceName":"cristin@nva","type":"CristinIdentifier","value":"1903021"},{"sourceName":"nva@null","type":"CristinIdentifier","value":"10003141"}],"publisher":{"id":"https://api.nva.unit.no/customer/7419c86e-e435-4b02-a6a8-38e72ea4f1b6","type":"Organization"},"filesStatus":"hasPublicFiles","id":"https://api.nva.unit.no/publication/e5acd692-e382-4bc0-895c-86c3bf7ffea6","pendingOpenFileCount":"0","publishedDate":"2021-04-20T10:11:26.974700Z","scientificIndex":{"year":"2021","type":"ScientificIndex","status":"Reported"},"topLevelOrganizations":[{"countryCode":"DE","id":"https://api.nva.unit.no/cristin/organization/14420105.0.0.0","type":"Organization","labels":{"nb":"Freie
+        Theologische Hochschule Gießen","en":"Free Theological University Gießen"}},{"countryCode":"TW","id":"https://api.nva.unit.no/cristin/organization/43200091.0.0.0","type":"Organization","labels":{"nb":"China
+        Lutheran Seminary"}},{"hasPart":[{"partOf":[{"id":"https://api.nva.unit.no/cristin/organization/258.0.0.0"}],"countryCode":"NO","id":"https://api.nva.unit.no/cristin/organization/258.1.0.0","type":"Organization","labels":{"nb":"Avdeling
+        Oslo","en":"Oslo"}}],"countryCode":"NO","id":"https://api.nva.unit.no/cristin/organization/258.0.0.0","type":"Organization","contributorCristinIds":[{"verificationStatus":"Verified","name":"Meiken
+        Buchholz","id":"https://api.nva.unit.no/cristin/person/1169606","type":"Identity"}],"labels":{"nb":"Fjellhaug
+        Internasjonale Høgskole","en":"Fjellhaug International University College"}}],"status":"PUBLISHED"}],"nextResults":"https://api.nva.unit.no/search/resources?aggregation=none&size=1&sort=relevance%2Cidentifier&from=1","nextSearchAfterResults":"https://api.nva.unit.no/search/resources?aggregation=none&size=1&sort=relevance%2Cidentifier&search_after=1.0%2Ce5acd692-e382-4bc0-895c-86c3bf7ffea6","@context":"https://bibsysdev.github.io/src/search/paginated-search-result.json"}'
+  recorded_at: 2026-04-08 18:58:21
+recorded_with: VCR-vcr/2.1.0

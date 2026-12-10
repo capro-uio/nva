@@ -13,3 +13,6 @@ Logical, \code{TRUE} if both credentials are available.
 Checks whether the environment variables \code{NVA_CLIENT_ID} and
 \code{NVA_CLIENT_SECRET} are set.
 }
+\examples{
+nva_has_auth()
+}

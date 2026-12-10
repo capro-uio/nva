@@ -4,7 +4,8 @@ output: github_document
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
@@ -13,66 +14,74 @@ knitr::opts_chunk$set(
 )
 ```
 
-# nva
+# nva <img src="man/figures/logo.png" align="right" alt="" width="138.5" />
 
 <!-- badges: start -->
+<!-- Add the CRAN status badge once the package is accepted; until then the
+     CRAN URL is a dead link and fails the urlchecker gate:
+     [![CRAN status](https://www.r-pkg.org/badges/version/nva)](https://CRAN.R-project.org/package=nva) -->
 [![R-CMD-check](https://github.com/capro-uio/nva/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/capro-uio/nva/actions/workflows/R-CMD-check.yaml)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 [![Coverage](https://raw.githubusercontent.com/capro-uio/nva/coverage/badges/coverage.svg)](https://github.com/capro-uio/nva/actions/workflows/test-coverage.yaml)
 <!-- badges: end -->
 
-{nva} provides an R interface to the [Nasjonalt Vitenarkiv (NVA)](https://nva.sikt.no) API,
-the Norwegian national research archive maintained by [Sikt](https://sikt.no).
+An R interface to the [Nasjonalt Vitenarkiv (NVA)](https://nva.sikt.no) API — Norway's national research archive, maintained by [Sikt](https://sikt.no).
+Search publications, look up persons and organizations, and interact with publication channels — all from R.
 
 ## Installation
 
-Install the development version from GitHub:
+Install the released version from CRAN:
+
+```r
+install.packages("nva")
+```
+
+Or the development version from GitHub:
 
 ```r
 # install.packages("pak")
 pak::pak("capro-uio/nva")
 ```
 
-## Setup
+## Quick start
 
-Most read and search endpoints work without authentication.
-For authenticated access (required for write operations and to avoid throttling),
-request API credentials at <https://nettskjema.no/a/nva-api-tilgang> and set:
+No credentials needed to read: searching and record lookups work on a bare
+install. Results come back as data frames:
 
-```r
-Sys.setenv(
-  NVA_CLIENT_ID = "your-client-id",
-  NVA_CLIENT_SECRET = "your-client-secret"
-)
-```
-
-We recommend adding these to your `.Renviron` file.
-Run `nva_sitrep()` to verify your setup.
-
-## Usage
-
-```{r example, eval = FALSE}
+```{r}
+#| label: example
+#| eval: true
 library(nva)
 
-nva_search(query = "machine learning", institution = "uio")
+nva_search(query = "neuroscience", results = 5)
 
-nva_publication("01907b24c6da-065e37af-5849-4602-b77c-d4d0d4e0ef31")
+nva_person("1234")
 
-nva_person("12345")
-
-nva_organizations(query = "Universitetet i Oslo")
+nva_organization("185.90.0.0")
 ```
 
-To use the test/sandbox environment:
+Credentials are only needed for creating publications, uploading files and the
+institution-scoped endpoints — and to avoid throttling on heavy use.
+See `vignette("nva-auth")` for setup details.
 
-```r
-Sys.setenv(NVA_API_ENV = "test")
-```
+Any endpoint this package does not wrap is still reachable: `nva_req()` returns
+a pre-configured [httr2](https://httr2.r-lib.org/) request with the base URL,
+authentication and error handling already wired up.
+See `vignette("nva-custom-queries")`.
+
+## What the data looks like
+
+The [package website](https://capro.dev/nva/) has an *Exploring the archive*
+article working through publication trends, the API's server-side facets, and
+a co-authorship network built from the records a search returns.
 
 ## Diagnostics
 
-```{r sitrep, eval = FALSE}
+Something not working? `nva_sitrep()` checks your credentials, API connectivity, and package configuration in one call.
+
+```{r}
+#| label: sitrep
+#| eval: false
 nva_sitrep()
 ```
 
-This checks your credentials, API connectivity, and package configuration.

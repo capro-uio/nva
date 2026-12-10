@@ -1,0 +1,816 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.nva.unit.no/cristin/organization/185.90.0.0/projects?results=5
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '29754'
+      date: Wed, 09 Dec 2026 19:47:54 GMT
+      x-amzn-trace-id: Root=1-6b19b069-26f0f5574d56a26158a6791e;Parent=1d20f441d04cb886;Sampled=0;Lineage=1:b84b4816:0
+      x-amzn-requestid: 48b67889-2f65-44e0-914b-7d8f85aa5e62
+      access-control-allow-origin: '*'
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: IIiAoGRODoEEJhg=
+      vary: Origin, Accept
+      x-content-type-options: nosniff
+      x-cache: Miss from cloudfront
+      via: 1.1 da5450da3c77ec35e2e65c71b689e396.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN56-P4
+      x-amz-cf-id: ewJOJqEQ-1w873Nh20YZv1jA0T3khNJAWc2y6Rl1_ZzKtPNEJWqcyA==
+    body:
+      string: |-
+        {
+          "@context" : "https://bibsysdev.github.io/src/project-search-context.json",
+          "id" : "https://api.nva.unit.no/cristin/organization/185.90.0.0/projects?page=1&results=5",
+          "size" : 2966,
+          "searchString" : "page=1&results=5",
+          "processingTime" : 450,
+          "firstRecord" : 1,
+          "nextResults" : "https://api.nva.unit.no/cristin/organization/185.90.0.0/projects?results=5&page=2",
+          "previousResults" : null,
+          "hits" : [ {
+            "id" : "https://api.nva.unit.no/cristin/project/128",
+            "type" : "Project",
+            "identifiers" : [ {
+              "type" : "CristinIdentifier",
+              "value" : "128"
+            } ],
+            "title" : "Biological-Inspired Design of Systems for Complex Real-World Applications",
+            "language" : "http://lexvo.org/id/iso639-3/nor",
+            "alternativeTitles" : [ ],
+            "startDate" : "2004-04-01T00:00:00Z",
+            "endDate" : "2009-03-02T00:00:00Z",
+            "funding" : [ {
+              "type" : "UnconfirmedFunding",
+              "source" : "https://api.nva.unit.no/cristin/funding-sources/NFR",
+              "identifier" : "160308",
+              "labels" : {
+                "en" : "Research Council of Norway (RCN)",
+                "nb" : "Norges forskningsråd"
+              }
+            } ],
+            "coordinatingInstitution" : {
+              "type" : "Organization",
+              "id" : "https://api.nva.unit.no/cristin/organization/185.15.5.0",
+              "labels" : {
+                "en" : "Department for Informatics",
+                "nb" : "Institutt for informatikk"
+              }
+            },
+            "contributors" : [ {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/22734",
+                "firstName" : "Jim",
+                "lastName" : "Tørresen"
+              },
+              "roles" : [ {
+                "type" : "ProjectManager",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.15.5.42",
+                  "labels" : {
+                    "en" : "Research Group for Robotics and Intelligent Systems",
+                    "nb" : "Forskningsgruppe for robotikk og intelligente systemer"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/16358",
+                "firstName" : "Kyrre",
+                "lastName" : "Glette"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.15.5.42",
+                  "labels" : {
+                    "en" : "Research Group for Robotics and Intelligent Systems",
+                    "nb" : "Forskningsgruppe for robotikk og intelligente systemer"
+                  }
+                }
+              } ]
+            } ],
+            "status" : "CONCLUDED",
+            "academicSummary" : {
+              "no" : "<p>Evolvable hardware (EHW) is a method where electronic circuits (analogue as well as digital) are designed by an algorithm inspired from natural evolution. The results so far are promising but somewhat limited. Thus, in this project, several aspects of biological systems will be investigated together with a divide-and-conquer of the problem to solve. In this way, incremental approaches will be developed that can evolve hardware systems for complex real-world applications (image and signal processing). Previous research has shown that this is a promising approach. In this project, we would like to extend and further develop the approach and apply it for complex applications. With a tight focus on real-world applications, there will be large potential for applying the results in applicable products in the future.</p>\r\n"
+            },
+            "popularScientificSummary" : { },
+            "published" : true,
+            "publishable" : true,
+            "created" : {
+              "date" : "2007-01-24T19:43:13Z"
+            },
+            "lastModified" : {
+              "date" : "2015-01-09T14:00:56Z"
+            },
+            "contactInfo" : {
+              "type" : "ContactInfo",
+              "contactPerson" : "Jim Tørresen",
+              "organization" : "Institutt for informatikk",
+              "email" : "jimtoer@ifi.uio.no"
+            },
+            "fundingAmount" : {
+              "type" : "FundingAmount",
+              "currency" : "NOK",
+              "value" : 2045000.0
+            },
+            "method" : { },
+            "equipment" : { },
+            "projectCategories" : [ ],
+            "keywords" : [ ],
+            "externalSources" : [ ],
+            "relatedProjects" : [ ],
+            "institutionsResponsibleForResearch" : [ ],
+            "approvals" : [ ],
+            "creator" : {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/22734",
+                "firstName" : "Jim",
+                "lastName" : "Tørresen"
+              },
+              "roles" : [ {
+                "type" : "ProjectCreator",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.0.0.0"
+                }
+              } ]
+            },
+            "clinicalTrialEligible" : false
+          }, {
+            "id" : "https://api.nva.unit.no/cristin/project/152",
+            "type" : "Project",
+            "identifiers" : [ {
+              "type" : "CristinIdentifier",
+              "value" : "152"
+            } ],
+            "title" : "Mor-barn studien: konsekvenser ved bruk av antidepressiva i svangerskapet",
+            "language" : "http://lexvo.org/id/iso639-3/nor",
+            "alternativeTitles" : [ ],
+            "startDate" : "2007-01-28T00:00:00Z",
+            "endDate" : "2016-01-28T00:00:00Z",
+            "funding" : [ {
+              "type" : "UnconfirmedFunding",
+              "source" : "https://api.nva.unit.no/cristin/funding-sources/AHUS",
+              "labels" : {
+                "en" : "Akershus University Hospital Trust",
+                "nb" : "Akershus universitetssykehus HF"
+              }
+            } ],
+            "coordinatingInstitution" : {
+              "type" : "Organization",
+              "id" : "https://api.nva.unit.no/cristin/organization/185.53.32.0",
+              "labels" : {
+                "en" : "Division of Health Services Research and psychiatry",
+                "nb" : "Klinikk for helsetjenesteforskning og psykiatri"
+              }
+            },
+            "contributors" : [ {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/13153",
+                "firstName" : "Malin",
+                "lastName" : "Eberhard-Gran"
+              },
+              "roles" : [ {
+                "type" : "ProjectManager",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.53.32.0",
+                  "labels" : {
+                    "en" : "Division of Health Services Research and psychiatry",
+                    "nb" : "Klinikk for helsetjenesteforskning og psykiatri"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/1422",
+                "firstName" : "Hedvig Marie Egeland",
+                "lastName" : "Nordeng"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.53.32.0",
+                  "labels" : {
+                    "en" : "Division of Health Services Research and psychiatry",
+                    "nb" : "Klinikk for helsetjenesteforskning og psykiatri"
+                  }
+                }
+              } ]
+            } ],
+            "status" : "CONCLUDED",
+            "academicSummary" : { },
+            "popularScientificSummary" : { },
+            "published" : true,
+            "publishable" : true,
+            "created" : {
+              "date" : "2007-01-28T22:58:12Z"
+            },
+            "lastModified" : {
+              "date" : "2015-01-12T13:16:46Z"
+            },
+            "method" : { },
+            "equipment" : { },
+            "projectCategories" : [ ],
+            "keywords" : [ ],
+            "externalSources" : [ ],
+            "relatedProjects" : [ ],
+            "institutionsResponsibleForResearch" : [ {
+              "type" : "Organization",
+              "id" : "https://api.nva.unit.no/cristin/organization/185.90.0.0",
+              "labels" : {
+                "en" : "University of Oslo",
+                "nb" : "Universitetet i Oslo"
+              }
+            } ],
+            "approvals" : [ ],
+            "creator" : {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/1422",
+                "firstName" : "Hedvig Marie Egeland",
+                "lastName" : "Nordeng"
+              },
+              "roles" : [ {
+                "type" : "ProjectCreator",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.0.0.0"
+                }
+              } ]
+            },
+            "clinicalTrialEligible" : false
+          }, {
+            "id" : "https://api.nva.unit.no/cristin/project/162",
+            "type" : "Project",
+            "identifiers" : [ {
+              "type" : "CristinIdentifier",
+              "value" : "162"
+            } ],
+            "title" : "GECHS International Project Office",
+            "language" : "http://lexvo.org/id/iso639-3/eng",
+            "alternativeTitles" : [ ],
+            "startDate" : "2005-07-01T00:00:00Z",
+            "endDate" : "2008-06-30T00:00:00Z",
+            "funding" : [ ],
+            "coordinatingInstitution" : {
+              "type" : "Organization",
+              "id" : "https://api.nva.unit.no/cristin/organization/185.17.7.20",
+              "labels" : {
+                "nb" : "Institutt Sosiologi/samfunnsgeografi, Samfunnsgeografi"
+              }
+            },
+            "contributors" : [ {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/22467",
+                "firstName" : "Karen",
+                "lastName" : "O'Brien"
+              },
+              "roles" : [ {
+                "type" : "ProjectManager",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.17.7.20",
+                  "labels" : {
+                    "nb" : "Institutt Sosiologi/samfunnsgeografi, Samfunnsgeografi"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/16113",
+                "firstName" : "Siri Ellen Hallstrøm",
+                "lastName" : "Eriksen"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/0.0.0.0",
+                  "labels" : {
+                    "en" : "Unknown",
+                    "nb" : "Ukjent"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/11672",
+                "firstName" : "Kirsten",
+                "lastName" : "Ulsrud"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/0.0.0.0",
+                  "labels" : {
+                    "en" : "Unknown",
+                    "nb" : "Ukjent"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/7541",
+                "firstName" : "Linda",
+                "lastName" : "Sygna"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/0.0.0.0",
+                  "labels" : {
+                    "en" : "Unknown",
+                    "nb" : "Ukjent"
+                  }
+                }
+              } ]
+            } ],
+            "status" : "CONCLUDED",
+            "academicSummary" : {
+              "en" : "The GECHS project is a core project of the International Human Dimensions Program (IHDP). GECHS research focuses on how global environmental change influences human security, and investigates means for enhancing human security within the context of global environmental change and other ongoing processes of change."
+            },
+            "popularScientificSummary" : { },
+            "published" : true,
+            "publishable" : true,
+            "created" : {
+              "date" : "2007-01-30T14:54:43Z"
+            },
+            "lastModified" : {
+              "date" : "2008-06-18T16:49:06Z"
+            },
+            "contactInfo" : {
+              "type" : "ContactInfo",
+              "email" : "info@gechs.org"
+            },
+            "method" : { },
+            "equipment" : { },
+            "projectCategories" : [ ],
+            "keywords" : [ ],
+            "externalSources" : [ ],
+            "relatedProjects" : [ ],
+            "institutionsResponsibleForResearch" : [ ],
+            "approvals" : [ ],
+            "creator" : {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/1465",
+                "firstName" : "Lynn",
+                "lastName" : "Rosentrater"
+              },
+              "roles" : [ {
+                "type" : "ProjectCreator",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.0.0.0"
+                }
+              } ]
+            },
+            "clinicalTrialEligible" : false
+          }, {
+            "id" : "https://api.nva.unit.no/cristin/project/2039147",
+            "type" : "Project",
+            "identifiers" : [ {
+              "type" : "CristinIdentifier",
+              "value" : "2039147"
+            } ],
+            "title" : "Evaluering av Tospråklig Opplæring i Skolen (ETOS)",
+            "language" : "http://lexvo.org/id/iso639-3/nob",
+            "alternativeTitles" : [ ],
+            "startDate" : "2019-09-01T00:00:00Z",
+            "endDate" : "2022-08-30T00:00:00Z",
+            "funding" : [ {
+              "type" : "UnconfirmedFunding",
+              "source" : "https://api.nva.unit.no/cristin/funding-sources/OSLOKOMMUNE",
+              "identifier" : "22-UDE-2019",
+              "labels" : {
+                "en" : "Oslo municipality",
+                "nb" : "Oslo Kommune"
+              }
+            } ],
+            "coordinatingInstitution" : {
+              "type" : "Organization",
+              "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+              "labels" : {
+                "en" : "Department of Teacher Education and School Research",
+                "nb" : "Institutt for lærerutdanning og skoleforskning"
+              }
+            },
+            "contributors" : [ {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/400519",
+                "firstName" : "Lisbeth M.",
+                "lastName" : "Brevik"
+              },
+              "roles" : [ {
+                "type" : "ProjectManager",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/1322765",
+                "firstName" : "Rebecca Linnéa Söderström",
+                "lastName" : "Barreng"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/15308",
+                "firstName" : "Jonas",
+                "lastName" : "Bakken"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/630802",
+                "firstName" : "Ingrid M. Rodrick",
+                "lastName" : "Beiler"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/857716",
+                "firstName" : "Nils Fredrik",
+                "lastName" : "Buchholtz"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/330691",
+                "firstName" : "Gerard",
+                "lastName" : "Doetjes"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/15122",
+                "firstName" : "Kirsten Marie",
+                "lastName" : "Hartvigsen"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/276323",
+                "firstName" : "Marianne",
+                "lastName" : "Ødegaard"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/1028240",
+                "firstName" : "Peter Nicolai",
+                "lastName" : "Aashamar"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            } ],
+            "status" : "CONCLUDED",
+            "academicSummary" : {
+              "nb" : "<p>Utdanningsdirektoratet besluttet i 2017 at dersom en skole ønsker å benytte tospråklig (bilingual) undervisning som arbeidsmetode, må det søkes om forsøk. På grunnlag av de erfaringer som gjøres i forsøkene og i evalueringen, kan det være aktuelt å endre regelverket. Både i Norge og internasjonalt er slik opplæring kjent under ulike navn, blant annet Content and Language Integrated Learning (CLIL), International Baccalaureate (IB), International Bilingual Classes (IBC), International Programme (IP), og Bilingual and Immersion Education (BIE). Mer informasjon om forsøk etter opplæringsloven § 1-5 <a href=\"https://www.udir.no/regelverkstolkninger/opplaring/Skoleeiers-ansvar/Udir-3-2013/\" style=\"border:0px;vertical-align:baseline;margin:0px;padding:0px;color:rgb( 39 , 113 , 187 );font-family:&#39;arial&#39; , &#39;helvetica&#39; , sans-serif;background-color:rgb( 255 , 255 , 255 )\" rel=\"nofollow\">her</a>. </p>\r\n\r\n<p>ETOS studerer hvordan ungdomsskoler som tilbyr tospråklig opplæring gjennomfører undervisning dels på norsk og dels på engelsk i en rekke fag, samt elevers og læreres perspektiver på den tospråklige opplæringen. Skolene som inngår i prosjektet har tilbudt elever på ungdomstrinnet tospråklig opplæring siden 2011/2014. De har søkt og fått innvilget forsøk med varighet ut skoleåret 2020–21.</p>\r\n\r\n<p>Prosjektet vurderer om den tospråklige opplæringen gjennomføres på en måte som sikrer elevene forsvarlig faglig opplæring i en rekke fag (KRLE, matematikk, naturfag, samfunnsfag) og sammenligner dette med undervisningen i språkfag (engelsk, norsk og fremmedspråk). Prosjektet ser også på hvilken rolle tospråklig opplæring spiller for elevers læringsutbytte, motivasjon og relevans i disse fagene. Både den språklige og den faglige opplæringen inngår i evalueringen.</p>\r\n\r\n<p>Prosjektets mål er å evaluere:</p>\r\n\r\n<ul><li>(1) om elevene har utviklet høy kompetanse i engelsk</li><li>(2) om opplæringen bidrar til økt læringsutbytte i alle fag</li><li>(3) om opplæringen gir elevene bedre tilpasset opplæring</li><li>(4) om opplæringen bidrar til økt motivasjon i alle fag</li><li>(5) om opplæringen bidrar til økt relevans for videre utdanning og arbeidsliv</li><li>(6) om elevene viser innsikt i og kunnskap om Norge i et internasjonalt perspektiv</li></ul>\r\n\r\n<p>For å kunne trekke robuste slutninger relatert til disse målene, har prosjektet sett på data innsamlet over flere skoleår.</p>\r\n\r\n<p>Skoleåret 2019-20 observerte vi undervisning i seks klasser på 8.-10. trinn ved to skoler. Vi samlet inn informasjon om undervisningen fra elever, lærere og foresatte, samt dokumenter, karakterer og testresultater.</p>\r\n\r\n<p>I den <em>faglige </em>opplæringen observerte vi hvordan ulike språklige ressurser ble brukt i opplæringen i fagene KRLE, matematikk, naturfag og samfunnsfag.</p>\r\n\r\n<p>I den <em>språklige </em>opplæringen observerte vi bruk av ulike språk i fagene, inkludert i fagene engelsk, norsk, tysk og urdu. Vi så også på flerspråklighet blant elever og lærere.</p>\r\n\r\n<p>I alle fag sammenlignet vi undervisningen med læreplanens hovedområder i alle de observerte fagene. </p>\r\n\r\n<p>Skoleåret 2021-22 planlegger vi å samle inn data fra muntlig og skriftlig eksamen på 10. trinn, samt intervjuer med lærere skoleåret, som avslutning på prosjektet. </p>\r\n"
+            },
+            "popularScientificSummary" : {
+              "nb" : "<p>ETOS er et forsknings- og evalueringsprosjekt som undersøker effekter av og perspektiver på tospråklig opplæring i skolen, ved å følge elever i tospråklige klasser i ulike fag på 8., 9. og 10. trinn over tid (2019-2022). Institutt for lærerutdanning og skoleforskning ved Universitetet i Oslo samarbeider med ungdomsskoler om å vise fram hvordan de tar ansvar for språk. </p>\r\n"
+            },
+            "published" : true,
+            "publishable" : true,
+            "created" : {
+              "date" : "2019-12-21T12:34:30Z"
+            },
+            "lastModified" : {
+              "date" : "2023-02-25T09:47:45Z"
+            },
+            "contactInfo" : {
+              "type" : "ContactInfo",
+              "contactPerson" : "Lisbeth M Brevik",
+              "organization" : "Institutt for lærerutdanning og skoleforskning, Universitetet i Oslo",
+              "email" : "l.m.brevik@ils.uio.no"
+            },
+            "fundingAmount" : {
+              "type" : "FundingAmount",
+              "currency" : "NOK",
+              "value" : 1443600.0
+            },
+            "method" : {
+              "nb" : "<p>For å kunne trekke robuste slutninger relatert til disse målene, ser prosjektet på data innsamlet over flere skoleår. Dette omfatter kvalitative og kvantitative data:</p>\r\n\r\n<p>A. Dokumenter: Planer for undervisningen</p>\r\n\r\n<p>B. Videoopptak: Observasjon av undervisningen</p>\r\n\r\n<p>C. Lydopptak: Prøvemuntlig i ulike fag</p>\r\n\r\n<p>D. Intervju og spørreskjema: Erfaring med tospråklig undervisning (blant lærere og elever)</p>\r\n\r\n<p>E. Opptakssøknad og spørreskjema: Motivasjon for tospråklig opplæring (blant elever og foresatte)</p>\r\n\r\n<p>F. Karakterer og lesetester: Elevresultater </p>\r\n"
+            },
+            "equipment" : { },
+            "projectCategories" : [ {
+              "type" : "COMISSIONED",
+              "label" : {
+                "en" : "Comissioned Research Project",
+                "nb" : "Oppdragsprosjekt"
+              }
+            } ],
+            "keywords" : [ {
+              "type" : "1617",
+              "label" : {
+                "en" : "Mathematics education",
+                "nb" : "Matematikkdidaktikk"
+              }
+            }, {
+              "type" : "1630",
+              "label" : {
+                "en" : "Science education",
+                "nb" : "Naturfagdidaktikk"
+              }
+            }, {
+              "type" : "1633",
+              "label" : {
+                "en" : "Mother tongue didactics",
+                "nb" : "Norskdidaktikk",
+                "nn" : "Norskdidaktikk"
+              }
+            }, {
+              "type" : "1885",
+              "label" : {
+                "en" : "Religious education",
+                "nb" : "Religionsdidaktikk"
+              }
+            }, {
+              "type" : "4817",
+              "label" : {
+                "en" : "Foreign Language Methodology",
+                "nb" : "Fremmedspråkdidaktikk"
+              }
+            }, {
+              "type" : "25951",
+              "label" : {
+                "en" : "Bilingual education",
+                "nb" : "Tospråklig opplæring"
+              }
+            }, {
+              "type" : "34263",
+              "label" : {
+                "en" : "English Didactics",
+                "nb" : "Engelskdidaktikk"
+              }
+            }, {
+              "type" : "44601",
+              "label" : {
+                "en" : "Didactics for the social sciences",
+                "nb" : "Samfunnsfagdidaktikk"
+              }
+            }, {
+              "type" : "52299",
+              "label" : {
+                "en" : "Multilingualism in education",
+                "nb" : "Flerspråklighet i skolen",
+                "nn" : "Fleirspråklegheit i skulen"
+              }
+            }, {
+              "type" : "52756",
+              "label" : {
+                "en" : "School and work studies",
+                "nb" : "Skolemotivasjon"
+              }
+            } ],
+            "externalSources" : [ ],
+            "relatedProjects" : [ "https://api.nva.unit.no/cristin/project/2510700" ],
+            "institutionsResponsibleForResearch" : [ ],
+            "approvals" : [ ],
+            "creator" : {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/400519",
+                "firstName" : "Lisbeth M.",
+                "lastName" : "Brevik"
+              },
+              "roles" : [ {
+                "type" : "ProjectCreator",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.0.0.0"
+                }
+              } ]
+            },
+            "webPage" : "https://www.uv.uio.no/ils/forskning/prosjekter/etos/index.html",
+            "clinicalTrialEligible" : false
+          }, {
+            "id" : "https://api.nva.unit.no/cristin/project/2039148",
+            "type" : "Project",
+            "identifiers" : [ {
+              "type" : "CristinIdentifier",
+              "value" : "2039148"
+            } ],
+            "title" : "Vocational and General Students Use of English (VOGUE)",
+            "language" : "http://lexvo.org/id/iso639-3/eng",
+            "alternativeTitles" : [ ],
+            "startDate" : "2015-10-01T00:00:00Z",
+            "endDate" : "2034-10-01T00:00:00Z",
+            "funding" : [ {
+              "type" : "UnconfirmedFunding",
+              "source" : "https://api.nva.unit.no/cristin/funding-sources/UIO",
+              "labels" : {
+                "en" : "University of Oslo",
+                "nb" : "Universitetet i Oslo"
+              }
+            } ],
+            "coordinatingInstitution" : {
+              "type" : "Organization",
+              "id" : "https://api.nva.unit.no/cristin/organization/185.90.0.0",
+              "labels" : {
+                "en" : "University of Oslo",
+                "nb" : "Universitetet i Oslo"
+              }
+            },
+            "contributors" : [ {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/400519",
+                "firstName" : "Lisbeth M.",
+                "lastName" : "Brevik"
+              },
+              "roles" : [ {
+                "type" : "ProjectManager",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            }, {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/1252289",
+                "firstName" : "Shilan",
+                "lastName" : "Ahmadian"
+              },
+              "roles" : [ {
+                "type" : "ProjectParticipant",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.18.2.0",
+                  "labels" : {
+                    "en" : "Department of Teacher Education and School Research",
+                    "nb" : "Institutt for lærerutdanning og skoleforskning"
+                  }
+                }
+              } ]
+            } ],
+            "status" : "ACTIVE",
+            "academicSummary" : { },
+            "popularScientificSummary" : { },
+            "published" : true,
+            "publishable" : true,
+            "created" : {
+              "date" : "2019-12-21T13:07:25Z"
+            },
+            "lastModified" : {
+              "date" : "2025-03-20T10:52:07Z"
+            },
+            "contactInfo" : {
+              "type" : "ContactInfo",
+              "contactPerson" : "Lisbeth M Brevik",
+              "organization" : "Institutt for lærerutdanning og skoleforskning",
+              "email" : "l.m.brevik@ils.uio.no"
+            },
+            "method" : { },
+            "equipment" : { },
+            "projectCategories" : [ {
+              "type" : "APPLIEDRESEARCH",
+              "label" : {
+                "en" : "Applied Research",
+                "nb" : "Anvendt forskning"
+              }
+            } ],
+            "keywords" : [ ],
+            "externalSources" : [ ],
+            "relatedProjects" : [ "https://api.nva.unit.no/cristin/project/2510700" ],
+            "institutionsResponsibleForResearch" : [ ],
+            "approvals" : [ ],
+            "creator" : {
+              "identity" : {
+                "type" : "Person",
+                "id" : "https://api.nva.unit.no/cristin/person/400519",
+                "firstName" : "Lisbeth M.",
+                "lastName" : "Brevik"
+              },
+              "roles" : [ {
+                "type" : "ProjectCreator",
+                "affiliation" : {
+                  "type" : "Organization",
+                  "id" : "https://api.nva.unit.no/cristin/organization/185.0.0.0"
+                }
+              } ]
+            },
+            "webPage" : "https://www.uv.uio.no/ils/english/research/projects/vogue/index.html",
+            "clinicalTrialEligible" : false
+          } ]
+        }
+  recorded_at: 2026-12-09 19:47:54
+recorded_with: VCR-vcr/2.1.0
