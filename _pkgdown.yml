@@ -21,6 +21,7 @@ reference:
   desc: "Functions for searching and retrieving publication records"
   contents:
   - nva_search
+  - nva_facets
   - nva_search_export
   - nva_search_customer
   - nva_search_tickets

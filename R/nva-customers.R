@@ -60,6 +60,5 @@ customers_to_df <- function(customers) {
     ),
     stringsAsFactors = FALSE
   )
-  class(ret) <- c("tbl_df", "tbl", "data.frame")
   ret
 }

@@ -13,8 +13,8 @@ nva_search_export(query = NULL, ...)
 \code{\link[=nva_search]{nva_search()}}.}
 }
 \value{
-A data frame with columns \code{url}, \code{title}, \code{publicationDate},
-\code{type} and \code{contributors}, as named by the API.
+An \code{nva_search_result} data frame with columns \code{url}, \code{title},
+\code{publicationDate}, \code{type} and \code{contributors}, as named by the API.
 }
 \description{
 The API can return a search as a CSV table rather than JSON. It carries a

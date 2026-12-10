@@ -16,7 +16,8 @@
 #' @param ... Additional query parameters passed directly to the API
 #'   (e.g., `funding`, `isbn`, `issn`, `journal`, `publisher`,
 #'   `series`, `project_code`, `published_since`, `published_before`,
-#'   `sort`, `sortOrder`, `aggregation`).
+#'   `sort`, `sortOrder`). Pass `aggregation = "all"` to have the result
+#'   carry facet counts, and read them with [nva_facets()].
 #' @return An `nva_search_result` data frame with columns `identifier`
 #'   (character), `title` (character), `year` (integer),
 #'   `type` (character), and `status` (character).
@@ -122,8 +123,8 @@ nva_search_tickets <- function(...) {
 #' @param query Character. Free text search query.
 #' @param ... Additional query parameters passed to the API, as for
 #'   [nva_search()].
-#' @return A data frame with columns `url`, `title`, `publicationDate`,
-#'   `type` and `contributors`, as named by the API.
+#' @return An `nva_search_result` data frame with columns `url`, `title`,
+#'   `publicationDate`, `type` and `contributors`, as named by the API.
 #' @seealso [nva_search()] for the JSON search.
 #' @export
 #' @examplesIf requireNamespace("vcr", quietly = TRUE)
@@ -140,9 +141,10 @@ nva_search_export <- function(query = NULL, ...) {
   # the API sends a UTF-8 byte order mark, which would otherwise end up in
   # the first column name
   csv <- sub("^\ufeff", "", csv)
-  ret <- utils::read.csv2(text = csv, stringsAsFactors = FALSE)
-  class(ret) <- c("tbl_df", "tbl", "data.frame")
-  ret
+  new_nva_search_result(
+    utils::read.csv2(text = csv, stringsAsFactors = FALSE),
+    total_hits = NULL
+  )
 }
 
 #' Perform a publication search and shape the response
@@ -166,18 +168,100 @@ search_publications <- function(segments, params) {
   new_nva_search_result(
     publications_to_df(res$hits),
     res$totalHits,
-    res$nextResults
+    res$nextResults,
+    res$aggregations
   )
 }
 
 #' @noRd
-new_nva_search_result <- function(df, total_hits, next_results = NULL) {
+new_nva_search_result <- function(
+  df,
+  total_hits,
+  next_results = NULL,
+  aggregations = NULL
+) {
   structure(
     df,
     total_hits = total_hits,
     next_results = next_results,
+    aggregations = aggregations,
     class = c("nva_search_result", "data.frame")
   )
+}
+
+#' Facet counts from a publication search
+#'
+#' A publication search can count its matches by type, contributor,
+#' institution, funding source and other facets, without downloading the
+#' records. Ask for the counts with `aggregation = "all"` in [nva_search()],
+#' then read them here.
+#'
+#' The counts cover the whole result set, not just the rows returned, so
+#' `results = 1` is enough. They are stored on the search result as an
+#' attribute, which selecting columns or using dplyr verbs such as
+#' `dplyr::mutate()` drops, so call this on the search result directly.
+#'
+#' @param x An `nva_search_result` from [nva_search()] or
+#'   [nva_search_customer()].
+#' @param facet Character. Names of the facets to return, such as `"type"`,
+#'   `"contributor"`, `"topLevelOrganization"` or `"fundingSource"`. Default
+#'   `NULL` returns every facet the API sent.
+#' @return A data frame with one row per facet value and columns `facet`
+#'   (character), `key` (character, the value the API filters on), `label`
+#'   (character, English where available, else Norwegian, else the key) and
+#'   `n` (integer, the number of matching records), in the order the API sent
+#'   them.
+#' @export
+#' @examplesIf requireNamespace("vcr", quietly = TRUE)
+#' \dontshow{vcr::insert_example_cassette("nva-facets", package = "nva")}
+#' hits <- nva_search(query = "hippocampus", results = 1, aggregation = "all")
+#' nva_facets(hits, "type")
+#' \dontshow{vcr::eject_cassette()}
+nva_facets <- function(x, facet = NULL) {
+  aggregations <- attr(x, "aggregations", exact = TRUE)
+  if (!inherits(x, "nva_search_result") || !is.list(aggregations)) {
+    cli::cli_abort(c(
+      "{.arg x} carries no facet counts.",
+      "i" = "Search with {.code aggregation = \"all\"} and pass the result
+             to {.fn nva_facets} before modifying it."
+    ))
+  }
+  facet <- facet %||% as.character(names(aggregations))
+  unknown <- setdiff(facet, names(aggregations))
+  if (length(unknown) > 0) {
+    cli::cli_abort(c(
+      "Unknown facet{?s}: {.val {unknown}}.",
+      "i" = "Available: {.val {names(aggregations)}}."
+    ))
+  }
+  bucket_lists <- lapply(aggregations[facet], valid_buckets)
+  buckets <- unlist(unname(bucket_lists), recursive = FALSE)
+  data.frame(
+    facet = rep(facet, lengths(bucket_lists)),
+    key = vapply(buckets, function(b) as_scalar_chr(b$key), character(1)),
+    label = vapply(buckets, bucket_label, character(1)),
+    n = vapply(
+      buckets,
+      function(b) as.integer(as_scalar_chr(b$count)),
+      integer(1)
+    ),
+    stringsAsFactors = FALSE
+  )
+}
+
+#' A facet is an array of bucket objects; anything else carries no counts
+#' @noRd
+valid_buckets <- function(facet) {
+  if (!is.list(facet) || !is.null(names(facet))) {
+    return(list())
+  }
+  Filter(is.list, facet)
+}
+
+#' @noRd
+bucket_label <- function(bucket) {
+  labels <- if (is.list(bucket$labels)) bucket$labels else list()
+  as_scalar_chr(labels$en %||% labels$nb %||% bucket$key)
 }
 
 #' @export
