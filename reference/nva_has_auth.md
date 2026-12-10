@@ -12,3 +12,10 @@ nva_has_auth()
 ## Value
 
 Logical, `TRUE` if both credentials are available.
+
+## Examples
+
+``` r
+nva_has_auth()
+#> [1] FALSE
+```

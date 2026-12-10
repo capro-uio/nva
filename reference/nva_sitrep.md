@@ -11,4 +11,12 @@ nva_sitrep()
 
 ## Value
 
-Called for its side effects (prints diagnostic info).
+None, called for its side effects (prints diagnostic info).
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+nva_sitrep()
+} # }
+```

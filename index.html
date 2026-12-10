@@ -5,6 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Interface to the Norwegian National Research Archive API • nva</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="any" href="favicon.ico">
+<link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Space_Grotesk-0.5.0/font.css" rel="stylesheet">
@@ -12,8 +17,9 @@
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Interface to the Norwegian National Research Archive API">
-<meta name="description" content="Provides an R interface to the Nasjonalt Vitenarkiv (NVA) API maintained by Sikt. Supports searching and retrieving publications, persons, and organizations from the Norwegian national research archive.">
-<meta property="og:description" content="Provides an R interface to the Nasjonalt Vitenarkiv (NVA) API maintained by Sikt. Supports searching and retrieving publications, persons, and organizations from the Norwegian national research archive.">
+<meta name="description" content="Provides an R interface to the Nasjonalt Vitenarkiv (NVA) Application Programming Interface (API) maintained by Sikt (Norwegian Agency for Shared Services in Education and Research). Supports searching and retrieving publications, persons, organizations and publication channels from the Norwegian national research archive. Searching and retrieving records needs no credentials; creating publications, uploading files and the institution-scoped endpoints need API credentials obtained from Sikt. Results are returned as data frames, and any endpoint the package does not wrap can be reached directly with the pre-configured request object.">
+<meta property="og:description" content="Provides an R interface to the Nasjonalt Vitenarkiv (NVA) Application Programming Interface (API) maintained by Sikt (Norwegian Agency for Shared Services in Education and Research). Supports searching and retrieving publications, persons, organizations and publication channels from the Norwegian national research archive. Searching and retrieving records needs no credentials; creating publications, uploading files and the institution-scoped endpoints need API credentials obtained from Sikt. Results are returned as data frames, and any endpoint the package does not wrap can be reached directly with the pre-configured request object.">
+<meta property="og:image" content="https://capro.dev/nva/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -23,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="index.html">nva</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +39,7 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -48,53 +55,85 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="nva">nva<a class="anchor" aria-label="anchor" href="#nva"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="nva-">nva <a class="anchor" aria-label="anchor" href="#nva-"></a>
+</h1>
+</div>
 <!-- badges: start -->
+<!-- Add the CRAN status badge once the package is accepted; until then the
+     CRAN URL is a dead link and fails the urlchecker gate:
+     [![CRAN status](https://www.r-pkg.org/badges/version/nva)](https://CRAN.R-project.org/package=nva) -->
 
-<p>{nva} provides an R interface to the <a href="https://nva.sikt.no" class="external-link">Nasjonalt Vitenarkiv (NVA)</a> API, the Norwegian national research archive maintained by <a href="https://sikt.no" class="external-link">Sikt</a>.</p>
+<p>An R interface to the <a href="https://nva.sikt.no" class="external-link">Nasjonalt Vitenarkiv (NVA)</a> API — Norway’s national research archive, maintained by <a href="https://sikt.no" class="external-link">Sikt</a>. Search publications, look up persons and organizations, and interact with publication channels — all from R.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install the development version from GitHub:</p>
+<p>Install the released version from CRAN:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"nva"</span><span class="op">)</span></span></code></pre></div>
+<p>Or the development version from GitHub:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"capro-uio/nva"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="setup">Setup<a class="anchor" aria-label="anchor" href="#setup"></a>
+<h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h2>
-<p>Most read and search endpoints work without authentication. For authenticated access (required for write operations and to avoid throttling), request API credentials at <a href="https://nettskjema.no/a/nva-api-tilgang" class="external-link uri">https://nettskjema.no/a/nva-api-tilgang</a> and set:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span></span>
-<span>  NVA_CLIENT_ID <span class="op">=</span> <span class="st">"your-client-id"</span>,</span>
-<span>  NVA_CLIENT_SECRET <span class="op">=</span> <span class="st">"your-client-secret"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>We recommend adding these to your <code>.Renviron</code> file. Run <code><a href="reference/nva_sitrep.html">nva_sitrep()</a></code> to verify your setup.</p>
+<p>No credentials needed to read: searching and record lookups work on a bare install. Results come back as data frames:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://capro.dev/nva/">nva</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/nva_search.html">nva_search</a></span><span class="op">(</span>query <span class="op">=</span> <span class="st">"neuroscience"</span>, results <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 4162 total hits, showing 5</span></span>
+<span><span class="co">#&gt;                                          identifier</span></span>
+<span><span class="co">#&gt; 1 0198cc4a1cb3-62cd9b58-5e5f-48ca-87a7-aad47164250e</span></span>
+<span><span class="co">#&gt; 2 0198cc84d348-74251e76-6db3-442f-95e2-ec9492f1bd4b</span></span>
+<span><span class="co">#&gt; 3 0198cc836740-1bca0fa1-9af0-45df-ad7a-c8323af5d4b9</span></span>
+<span><span class="co">#&gt; 4 0198cc6225a7-14c4ae5c-1f77-45fc-9a40-49d1ee02780e</span></span>
+<span><span class="co">#&gt; 5 0198cc8f68c9-d01ac78b-26bc-4dc2-b10a-db3e697f367f</span></span>
+<span><span class="co">#&gt;                                                   title year</span></span>
+<span><span class="co">#&gt; 1            Society for Neuroscience.Abstracts. (2009) 2009</span></span>
+<span><span class="co">#&gt; 2             Enhancing precision in human neuroscience 2023</span></span>
+<span><span class="co">#&gt; 3        International data governance for neuroscience 2021</span></span>
+<span><span class="co">#&gt; 4               The Neuroscience Peer Review Consortium 2009</span></span>
+<span><span class="co">#&gt; 5 openMINDS - flexible metadata models for neuroscience 2021</span></span>
+<span><span class="co">#&gt;                       type    status</span></span>
+<span><span class="co">#&gt; 1           ReportResearch PUBLISHED</span></span>
+<span><span class="co">#&gt; 2 AcademicLiteratureReview PUBLISHED</span></span>
+<span><span class="co">#&gt; 3          AcademicArticle PUBLISHED</span></span>
+<span><span class="co">#&gt; 4            JournalLeader PUBLISHED</span></span>
+<span><span class="co">#&gt; 5         ConferencePoster PUBLISHED</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/nva_person.html">nva_person</a></span><span class="op">(</span><span class="st">"1234"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── Kjetil Elias Telle ──────────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Cristin ID: 1234</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── Active affiliations ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; • Director at 7502.9.0.0</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/nva_organization.html">nva_organization</a></span><span class="op">(</span><span class="st">"185.90.0.0"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── University of Oslo ──────────────────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Acronym: UIO</span></span>
+<span><span class="co">#&gt; Cristin ID: 185.90.0.0</span></span>
+<span><span class="co">#&gt; Country: NO</span></span>
+<span><span class="co">#&gt; 43 sub-units</span></span></code></pre></div>
+<p>Credentials are only needed for creating publications, uploading files and the institution-scoped endpoints — and to avoid throttling on heavy use. See <code><a href="articles/nva-auth.html">vignette("nva-auth")</a></code> for setup details.</p>
+<p>Any endpoint this package does not wrap is still reachable: <code><a href="reference/nva_req.html">nva_req()</a></code> returns a pre-configured <a href="https://httr2.r-lib.org/" class="external-link">httr2</a> request with the base URL, authentication and error handling already wired up. See <code><a href="articles/nva-custom-queries.html">vignette("nva-custom-queries")</a></code>.</p>
 </div>
 <div class="section level2">
-<h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
+<h2 id="what-the-data-looks-like">What the data looks like<a class="anchor" aria-label="anchor" href="#what-the-data-looks-like"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/capro-uio/nva" class="external-link">nva</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/nva_search.html">nva_search</a></span><span class="op">(</span>query <span class="op">=</span> <span class="st">"machine learning"</span>, institution <span class="op">=</span> <span class="st">"uio"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/nva_publication.html">nva_publication</a></span><span class="op">(</span><span class="st">"01907b24c6da-065e37af-5849-4602-b77c-d4d0d4e0ef31"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/nva_person.html">nva_person</a></span><span class="op">(</span><span class="st">"12345"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/nva_organizations.html">nva_organizations</a></span><span class="op">(</span>query <span class="op">=</span> <span class="st">"Universitetet i Oslo"</span><span class="op">)</span></span></code></pre></div>
-<p>To use the test/sandbox environment:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span>NVA_API_ENV <span class="op">=</span> <span class="st">"test"</span><span class="op">)</span></span></code></pre></div>
+<p>The <a href="https://capro.dev/nva/">package website</a> has an <em>Exploring the archive</em> article working through publication trends, the API’s server-side facets, and a co-authorship network built from the records a search returns.</p>
 </div>
 <div class="section level2">
 <h2 id="diagnostics">Diagnostics<a class="anchor" aria-label="anchor" href="#diagnostics"></a>
 </h2>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p>Something not working? <code><a href="reference/nva_sitrep.html">nva_sitrep()</a></code> checks your credentials, API connectivity, and package configuration in one call.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/nva_sitrep.html">nva_sitrep</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>This checks your credentials, API connectivity, and package configuration.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
@@ -124,7 +163,7 @@
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Athanasia Mo Mowinckel <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-5756-0223" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Athanasia M. Mowinckel <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-5756-0223" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 <li><a href="authors.html">More about authors...</a></li>
 </ul>
 </div>
@@ -143,7 +182,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Athanasia Mo Mowinckel.</p>
+  <p>Developed by Athanasia M. Mowinckel.</p>
 </div>
 
 <div class="pkgdown-footer-right">
