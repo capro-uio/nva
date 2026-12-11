@@ -113,7 +113,7 @@ http_interactions:
               "type" : "ContactInfo",
               "contactPerson" : "Jim Tørresen",
               "organization" : "Institutt for informatikk",
-              "email" : "jimtoer@ifi.uio.no"
+              "email" : "<<<EMAIL>>>"
             },
             "fundingAmount" : {
               "type" : "FundingAmount",
@@ -358,7 +358,7 @@ http_interactions:
             },
             "contactInfo" : {
               "type" : "ContactInfo",
-              "email" : "info@gechs.org"
+              "email" : "<<<EMAIL>>>"
             },
             "method" : { },
             "equipment" : { },
@@ -595,7 +595,7 @@ http_interactions:
               "type" : "ContactInfo",
               "contactPerson" : "Lisbeth M Brevik",
               "organization" : "Institutt for lærerutdanning og skoleforskning, Universitetet i Oslo",
-              "email" : "l.m.brevik@ils.uio.no"
+              "email" : "<<<EMAIL>>>"
             },
             "fundingAmount" : {
               "type" : "FundingAmount",
@@ -777,7 +777,7 @@ http_interactions:
               "type" : "ContactInfo",
               "contactPerson" : "Lisbeth M Brevik",
               "organization" : "Institutt for lærerutdanning og skoleforskning",
-              "email" : "l.m.brevik@ils.uio.no"
+              "email" : "<<<EMAIL>>>"
             },
             "method" : { },
             "equipment" : { },

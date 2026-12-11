@@ -158,7 +158,7 @@ http_interactions:
               "value" : "Athanasia Monika"
             } ],
             "contactDetails" : {
-              "email" : "a.m.mowinckel@psykologi.uio.no",
+              "email" : "<<<EMAIL>>>",
               "webPage" : "https://drmowinckels.io/"
             },
             "image" : "https://api.nva.unit.no/cristin/person/420242/picture",

@@ -133,7 +133,7 @@ http_interactions:
               "value" : "Athanasia Monika"
             } ],
             "contactDetails" : {
-              "email" : "a.mowinckel@neuro-cognition.org"
+              "email" : "<<<EMAIL>>>"
             },
             "image" : "https://api.test.nva.aws.unit.no/cristin/person/420242/picture",
             "affiliations" : [ {

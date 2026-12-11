@@ -9,6 +9,9 @@ invisible(
     filter_sensitive_data = list(
       "<<<NVA_CLIENT_ID>>>" = Sys.getenv("NVA_CLIENT_ID"),
       "<<<NVA_CLIENT_SECRET>>>" = Sys.getenv("NVA_CLIENT_SECRET")
+    ),
+    filter_sensitive_data_regex = list(
+      "<<<EMAIL>>>" = "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
     )
   )
 )

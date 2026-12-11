@@ -125,7 +125,7 @@ http_interactions:
             },
             "contactInfo" : {
               "type" : "ContactInfo",
-              "email" : "arnt.floysand@geog.uib.no"
+              "email" : "<<<EMAIL>>>"
             },
             "method" : { },
             "equipment" : { },
@@ -495,7 +495,7 @@ http_interactions:
               "type" : "ContactInfo",
               "contactPerson" : "Professor Rolf Gerstlauer",
               "organization" : "The Oslo School of Architecture and Design (AHO)",
-              "email" : "rolf.gerstlauer@aho.no",
+              "email" : "<<<EMAIL>>>",
               "phone" : "+47 - 95765129"
             },
             "method" : {

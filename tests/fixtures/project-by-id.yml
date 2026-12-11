@@ -116,7 +116,7 @@ http_interactions:
           },
           "contactInfo" : {
             "type" : "ContactInfo",
-            "email" : "arnt.floysand@geog.uib.no"
+            "email" : "<<<EMAIL>>>"
           },
           "method" : { },
           "equipment" : { },
