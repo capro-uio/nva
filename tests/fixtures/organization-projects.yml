@@ -113,7 +113,7 @@ http_interactions:
               "type" : "ContactInfo",
               "contactPerson" : "Jim Tørresen",
               "organization" : "Institutt for informatikk",
-              "email" : "jimtoer@ifi.uio.no"
+              "email" : "<<<EMAIL>>>"
             },
             "fundingAmount" : {
               "type" : "FundingAmount",
@@ -358,7 +358,7 @@ http_interactions:
             },
             "contactInfo" : {
               "type" : "ContactInfo",
-              "email" : "info@gechs.org"
+              "email" : "<<<EMAIL>>>"
             },
             "method" : { },
             "equipment" : { },

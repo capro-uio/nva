@@ -436,7 +436,7 @@ http_interactions:
             "createdDate" : "2024-10-22T08:50:51.103164708Z",
             "active" : true,
             "nviInstitution" : true,
-            "serviceCenterUri" : "mailto:biblioteket@himolde.no",
+            "serviceCenterUri" : "mailto:<<<EMAIL>>>",
             "sector" : "UHI",
             "rboInstitution" : false,
             "rightsRetentionStrategy" : {
@@ -887,7 +887,7 @@ http_interactions:
             "active" : false,
             "doiPrefix" : "10.82923",
             "nviInstitution" : true,
-            "serviceCenterUri" : "mailto:oa-team@sintef.no",
+            "serviceCenterUri" : "mailto:<<<EMAIL>>>",
             "sector" : "INSTITUTE",
             "rboInstitution" : true,
             "rightsRetentionStrategy" : {
@@ -1003,7 +1003,7 @@ http_interactions:
             "active" : true,
             "doiPrefix" : "10.82923",
             "nviInstitution" : true,
-            "serviceCenterUri" : "mailto:oa-team@sintef.no",
+            "serviceCenterUri" : "mailto:<<<EMAIL>>>",
             "sector" : "INSTITUTE",
             "rboInstitution" : true,
             "rightsRetentionStrategy" : {
@@ -1145,7 +1145,7 @@ http_interactions:
             "active" : true,
             "doiPrefix" : "10.82923",
             "nviInstitution" : true,
-            "serviceCenterUri" : "mailto:oa-team@sintef.no",
+            "serviceCenterUri" : "mailto:<<<EMAIL>>>",
             "sector" : "INSTITUTE",
             "rboInstitution" : true,
             "rightsRetentionStrategy" : {
@@ -1711,7 +1711,7 @@ http_interactions:
             "active" : true,
             "doiPrefix" : "10.82923",
             "nviInstitution" : true,
-            "serviceCenterUri" : "mailto:oa-team@sintef.no",
+            "serviceCenterUri" : "mailto:<<<EMAIL>>>",
             "sector" : "INSTITUTE",
             "rboInstitution" : true,
             "rightsRetentionStrategy" : {
