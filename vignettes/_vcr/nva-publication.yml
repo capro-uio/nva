@@ -1,0 +1,366 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.nva.unit.no/publication/0198cc4a1cb3-62cd9b58-5e5f-48ca-87a7-aad47164250e
+  response:
+    status: 200
+    headers:
+      content-type: application/json; charset=utf-8
+      content-length: '7753'
+      date: Thu, 10 Dec 2026 18:58:16 GMT
+      x-amzn-trace-id: Root=1-6b1af648-53f40a2a0d6cf9810084a7d2;Parent=143aec9c14558bd4;Sampled=0;Lineage=1:d84da028:0
+      x-amzn-requestid: a6367042-260e-432b-91ee-bb3cf881363a
+      access-control-allow-origin: https://nva.sikt.no
+      strict-transport-security: max-age=63072000; includeSubDomains; preload
+      x-amz-apigw-id: ILtraHnpjoEEdKg=
+      vary: Origin, Accept
+      x-content-type-options: nosniff
+      etag: 42793a1a-96dd-4f52-a1ff-cfd5a8d0c124
+      access-control-expose-headers: ETag
+      x-cache: Miss from cloudfront
+      via: 1.1 05602347547794c1a811adf6beb2f2ee.cloudfront.net (CloudFront)
+      x-amz-cf-pop: ARN56-P4
+      x-amz-cf-id: lhO6CxeVNgiFAaki28GRlNFtGIVoE3Ww82X0YE8ersCpoZz3xQV1pQ==
+    body:
+      string: |-
+        {
+          "type" : "Publication",
+          "identifier" : "0198cc4a1cb3-62cd9b58-5e5f-48ca-87a7-aad47164250e",
+          "status" : "PUBLISHED",
+          "resourceOwner" : {
+            "owner" : "umb@192.0.0.0",
+            "ownerAffiliation" : "https://api.nva.unit.no/cristin/organization/192.0.0.0"
+          },
+          "publisher" : {
+            "type" : "Organization",
+            "id" : "https://api.nva.unit.no/customer/22139870-8d31-4df9-bc45-14eb68287c4a"
+          },
+          "createdDate" : "2025-08-21T11:01:05.843088561Z",
+          "modifiedDate" : "2025-10-13T13:07:24.482731689Z",
+          "publishedDate" : "2025-08-21T11:01:05.843088561Z",
+          "entityDescription" : {
+            "type" : "EntityDescription",
+            "mainTitle" : "Society for Neuroscience.Abstracts. (2009)",
+            "alternativeTitles" : { },
+            "language" : "http://lexvo.org/id/iso639-3/eng",
+            "publicationDate" : {
+              "type" : "PublicationDate",
+              "year" : "2009"
+            },
+            "contributors" : [ ],
+            "alternativeAbstracts" : { },
+            "tags" : [ ],
+            "reference" : {
+              "type" : "Reference",
+              "publicationContext" : {
+                "type" : "Report",
+                "publisher" : {
+                  "type" : "UnconfirmedPublisher",
+                  "name" : "Sociefty for Neuroscience",
+                  "valid" : true
+                },
+                "isbnList" : [ ],
+                "additionalIdentifiers" : [ ]
+              },
+              "publicationInstance" : {
+                "type" : "ReportResearch",
+                "pages" : {
+                  "type" : "MonographPages",
+                  "pages" : "7993",
+                  "illustrated" : false
+                }
+              }
+            }
+          },
+          "projects" : [ ],
+          "fundings" : [ ],
+          "subjects" : [ ],
+          "associatedArtifacts" : [ ],
+          "importDetails" : [ ],
+          "additionalIdentifiers" : [ {
+            "type" : "CristinIdentifier",
+            "sourceName" : "cristin@umb",
+            "value" : "825537"
+          }, {
+            "type" : "HandleIdentifier",
+            "sourceName" : "nva@sikt",
+            "value" : "https://hdl.handle.net/11250/4279894"
+          }, {
+            "type" : "AdditionalIdentifier",
+            "sourceName" : "FORSKDOK",
+            "value" : "r10006836"
+          } ],
+          "allowedOperations" : [ ],
+          "pendingOpenFileCount" : 0,
+          "@context" : {
+            "@vocab" : "https://nva.sikt.no/ontology/publication#",
+            "activeFrom" : {
+              "@type" : "xsd:dateTime"
+            },
+            "activeTo" : {
+              "@type" : "xsd:dateTime"
+            },
+            "additionalIdentifiers" : {
+              "@container" : "@set",
+              "@id" : "additionalIdentifier"
+            },
+            "administrativeAgreement" : {
+              "@id" : "administrativeAgreement",
+              "@type" : "xsd:boolean"
+            },
+            "affiliations" : {
+              "@container" : "@set",
+              "@id" : "affiliation",
+              "@context" : {
+                "institutionId" : {
+                  "@id" : "affiliationInstitutionId"
+                }
+              }
+            },
+            "alternativeAbstracts" : {
+              "@container" : "@language",
+              "@id" : "alternativeAbstract"
+            },
+            "alternativeTitles" : {
+              "@container" : "@language",
+              "@id" : "alternativeTitle"
+            },
+            "amount" : {
+              "@type" : "xsd:integer"
+            },
+            "approvalStatus" : {
+              "@context" : {
+                "@vocab" : "https://nva.sikt.no/ontology/publication#"
+              },
+              "@type" : "@vocab"
+            },
+            "approvals" : {
+              "@container" : "@set",
+              "@id" : "approval"
+            },
+            "approvedBy" : {
+              "@context" : {
+                "@vocab" : "https://nva.sikt.no/ontology/approvals-body#"
+              },
+              "@type" : "@vocab"
+            },
+            "architectureOutput" : {
+              "@container" : "@set",
+              "@id" : "architectureOutput"
+            },
+            "associatedArtifacts" : {
+              "@container" : "@set",
+              "@id" : "associatedArtifact"
+            },
+            "compliesWith" : {
+              "@container" : "@set",
+              "@id" : "compliesWith"
+            },
+            "concertProgramme" : {
+              "@container" : "@set",
+              "@id" : "concertProgramme"
+            },
+            "contributorCristinIds" : null,
+            "contributorsPreview" : {
+              "@container" : "@set"
+            },
+            "contributorOrganizations" : {
+              "@container" : "@set",
+              "@id" : "contributorOrganization",
+              "@type" : "@id"
+            },
+            "contributors" : {
+              "@container" : "@set",
+              "@id" : "contributor"
+            },
+            "correspondingAuthor" : {
+              "@type" : "xsd:boolean"
+            },
+            "countryCode" : {
+              "@id" : "country"
+            },
+            "createdDate" : {
+              "@type" : "xsd:dateTime"
+            },
+            "curatingInstitutions" : null,
+            "days" : {
+              "@type" : "xsd:integer"
+            },
+            "doi" : {
+              "@type" : "@id"
+            },
+            "duplicateOf" : {
+              "@type" : "@id"
+            },
+            "embargoDate" : {
+              "@type" : "xsd:dateTime"
+            },
+            "extent" : {
+              "@type" : "xsd:integer"
+            },
+            "from" : {
+              "@type" : "xsd:dateTime"
+            },
+            "fundings" : {
+              "@container" : "@set",
+              "@id" : "funding"
+            },
+            "handle" : {
+              "@type" : "@id"
+            },
+            "hasPart" : {
+              "@container" : "@set"
+            },
+            "hours" : {
+              "@type" : "xsd:integer"
+            },
+            "id" : "@id",
+            "illustrated" : {
+              "@type" : "xsd:boolean"
+            },
+            "importDetails" : {
+              "@container" : "@set",
+              "@id" : "importDetail"
+            },
+            "indexedDate" : {
+              "@type" : "xsd:dateTime"
+            },
+            "isbnList" : {
+              "@container" : "@set",
+              "@id" : "isbn"
+            },
+            "labels" : {
+              "@container" : "@language",
+              "@id" : "label"
+            },
+            "language" : {
+              "@type" : "@id"
+            },
+            "license" : {
+              "@type" : "@id"
+            },
+            "link" : {
+              "@type" : "@id"
+            },
+            "manifestations" : {
+              "@container" : "@set",
+              "@id" : "manifestation"
+            },
+            "metadataSource" : {
+              "@type" : "@id"
+            },
+            "minutes" : {
+              "@type" : "xsd:integer"
+            },
+            "modifiedDate" : {
+              "@type" : "xsd:dateTime"
+            },
+            "musicalWorks" : {
+              "@container" : "@set",
+              "@id" : "musicalWork"
+            },
+            "nameType" : {
+              "@context" : {
+                "@vocab" : "https://nva.sikt.no/ontology/publication#"
+              },
+              "@type" : "@vocab"
+            },
+            "outputs" : {
+              "@container" : "@set",
+              "@id" : "output"
+            },
+            "ownerAffiliation" : {
+              "@type" : "@id"
+            },
+            "partOf" : {
+              "@container" : "@set"
+            },
+            "premiere" : {
+              "@type" : "xsd:boolean"
+            },
+            "projects" : {
+              "@container" : "@set",
+              "@id" : "project"
+            },
+            "publicationNotes" : {
+              "@container" : "@set",
+              "@id" : "publicationNote"
+            },
+            "publishedDate" : {
+              "@type" : "xsd:dateTime"
+            },
+            "ranking" : {
+              "@type" : "xsd:integer"
+            },
+            "referencedBy" : {
+              "@container" : "@set",
+              "@id" : "referencedBy"
+            },
+            "related" : {
+              "@container" : "@set",
+              "@id" : "related"
+            },
+            "role" : {
+              "@id" : "role"
+            },
+            "sequence" : {
+              "@type" : "xsd:integer"
+            },
+            "size" : {
+              "@type" : "xsd:integer"
+            },
+            "source" : {
+              "@type" : "@id"
+            },
+            "status" : {
+              "@context" : {
+                "@vocab" : "https://nva.sikt.no/ontology/publication#"
+              },
+              "@type" : "@vocab"
+            },
+            "subjects" : {
+              "@container" : "@set",
+              "@id" : "subject",
+              "@type" : "@id"
+            },
+            "tags" : {
+              "@container" : "@set",
+              "@id" : "tag"
+            },
+            "to" : {
+              "@type" : "xsd:dateTime"
+            },
+            "topLevelOrganizations" : {
+              "@container" : "@set",
+              "@id" : "topLevelOrganization"
+            },
+            "trackList" : {
+              "@container" : "@set",
+              "@id" : "trackList"
+            },
+            "type" : "@type",
+            "userAgreesToTermsAndConditions" : {
+              "@type" : "xsd:boolean"
+            },
+            "valid" : {
+              "@type" : "xsd:boolean"
+            },
+            "venues" : {
+              "@container" : "@set",
+              "@id" : "venue"
+            },
+            "visibleForNonOwner" : {
+              "@type" : "xsd:boolean"
+            },
+            "weeks" : {
+              "@type" : "xsd:integer"
+            },
+            "pendingOpenFileCount" : {
+              "@type" : "xsd:integer"
+            },
+            "xsd" : "http://www.w3.org/2001/XMLSchema#"
+          },
+          "id" : "https://api.nva.unit.no/publication/0198cc4a1cb3-62cd9b58-5e5f-48ca-87a7-aad47164250e"
+        }
+  recorded_at: 2026-12-10 18:58:16
+recorded_with: VCR-vcr/2.1.0
