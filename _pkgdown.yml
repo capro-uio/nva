@@ -5,7 +5,8 @@ template:
   bootstrap: 5
 
 articles:
-- title: "Get started"
+- title: "Guides"
+  navbar: ~
   contents:
   - nva-auth
   - nva-search
@@ -13,6 +14,7 @@ articles:
 
 - title: "Showcase"
   desc: "What the data looks like once you have it"
+  navbar: "Showcase"
   contents:
   - "articles/exploring-the-archive"
 

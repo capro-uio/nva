@@ -1,0 +1,117 @@
+---
+title: "Getting started with nva"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with nva}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+#| include: false
+has_vcr <- requireNamespace("vcr", quietly = TRUE)
+
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = has_vcr
+)
+
+if (has_vcr) {
+  invisible(vcr::vcr_configure(
+    filter_request_headers = list(Authorization = "Bearer mock-token"),
+    filter_sensitive_data = list(
+      "<<<NVA_CLIENT_ID>>>" = Sys.getenv("NVA_CLIENT_ID", ""),
+      "<<<NVA_CLIENT_SECRET>>>" = Sys.getenv("NVA_CLIENT_SECRET", "")
+    ),
+    filter_sensitive_data_regex = list(
+      "<<<EMAIL>>>" = "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+    )
+  ))
+  vcr::setup_knitr()
+}
+```
+
+nva is an R interface to the [Nasjonalt Vitenarkiv (NVA)](https://nva.sikt.no),
+Norway's national research archive.
+This vignette takes you from installation to your first results.
+
+## Installation
+
+```{r}
+#| label: install
+#| eval: false
+install.packages("nva")
+
+# or the development version
+# install.packages("pak")
+pak::pak("capro-uio/nva")
+```
+
+```{r}
+#| label: setup
+library(nva)
+```
+
+## Search publications
+
+Reading from NVA needs no credentials.
+`nva_search()` returns a data frame with one row per publication:
+
+```{r}
+#| label: search
+#| cassette: true
+pubs <- nva_search(query = "neuroscience", results = 5)
+pubs
+```
+
+The total number of matches is attached as an attribute:
+
+```{r}
+#| label: total-hits
+attr(pubs, "total_hits")
+```
+
+## Look up a single record
+
+Each publication has an identifier.
+Pass it to `nva_publication()` to get the full record as a nested list:
+
+```{r}
+#| label: publication
+#| cassette: true
+pub <- nva_publication(pubs$identifier[1])
+pub$entityDescription$mainTitle
+```
+
+Persons and organizations work the same way, with a search function and a
+single-record lookup:
+
+```{r}
+#| label: person-org
+#| cassette: true
+nva_persons(name = "Mowinckel")
+
+nva_organization("185.90.0.0")
+```
+
+## Check your setup
+
+If something does not work, `nva_sitrep()` reports the package and R
+versions, which API environment you are talking to, your credentials and
+API connectivity:
+
+```{r}
+#| label: sitrep
+#| eval: false
+nva_sitrep()
+```
+
+## Next steps
+
+- `vignette("nva-search")` covers filtering, pagination and every search
+  function in detail.
+- `vignette("nva-auth")` explains how to set up credentials, needed for
+  creating publications, uploading files and institution-scoped endpoints.
+- `vignette("nva-custom-queries")` shows how to reach any API endpoint the
+  package does not wrap, using `nva_req()`.
